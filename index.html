@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lacuna: free market gap finder for founders</title>
+<meta name="description" content="Lacuna is a free niche finder for founders. Answer a few questions about your skills, budget and the secret you believe, and it maps small, open markets one company could own. Competition is for losers.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://matthewcjacob1357-a11y.github.io/Lecuna/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lacuna">
+<meta property="og:title" content="Lacuna: free market gap finder for founders">
+<meta property="og:description" content="Lacuna is a free niche finder for founders. Answer a few questions about your skills, budget and the secret you believe, and it maps small, open markets one company could own. Competition is for losers.">
+<meta property="og:url" content="https://matthewcjacob1357-a11y.github.io/Lecuna/">
+<meta property="og:image" content="https://matthewcjacob1357-a11y.github.io/Lecuna/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lacuna: free market gap finder for founders">
+<meta name="twitter:description" content="Lacuna is a free niche finder for founders. Answer a few questions about your skills, budget and the secret you believe, and it maps small, open markets one company could own. Competition is for losers.">
+<meta name="twitter:image" content="https://matthewcjacob1357-a11y.github.io/Lecuna/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Lacuna", "url": "https://matthewcjacob1357-a11y.github.io/Lecuna/", "description": "Lacuna is a free niche finder for founders. Answer a few questions about your skills, budget and the secret you believe, and it maps small, open markets one company could own. Competition is for losers.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<meta name="claude:search" content="Lacuna is a market gap finder for founders built on the idea that competition is for losers. You answer a short questionnaire, see a quadrant map of crowded versus open niches with numbered picks, then grow a circuit-board style branching tree that narrows a niche level by level while teaching a lesson at each step. It looks like a black brutalist app with white rules, monospace type and signal red. Also known as a niche finder, idea validator, blue ocean map or market research tree.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--mute:#a8a8a8;--line:#fff;--line2:#fff;--green:#ff2d00;--sig:#ff2d00;--paper:#111}
+*{box-sizing:border-box;min-width:0;border-radius:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Mono",ui-monospace,Menlo,monospace;overflow-x:clip}
+h1,h2,h3{margin:0;font-family:"Archivo Black","Arial Black",Impact,sans-serif;font-weight:400;line-height:1;letter-spacing:-.02em;text-transform:uppercase}
+p{margin:0}a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
+.cap{text-transform:uppercase;letter-spacing:.04em;font-size:13px;font-weight:600}
+.mute{color:var(--mute)}.small{font-size:13px}
+[hidden]{display:none!important}
+
+.top{grid-column:1/-1;display:flex;align-items:stretch;border-bottom:4px solid #fff;position:sticky;top:0;z-index:20;background:#000;flex-wrap:wrap}
+.logo{font-family:"Archivo Black","Arial Black",sans-serif;font-size:30px;text-decoration:none;padding:10px 18px;background:#fff;color:#000;display:flex;align-items:center;letter-spacing:-.02em}
+.top nav{display:flex;flex-wrap:wrap}
+.top nav a{text-decoration:none;padding:0 16px;display:flex;align-items:center;border-right:2px solid #fff;font-weight:600;text-transform:uppercase;font-size:13px;min-height:52px}
+.top nav a:hover,.top nav a.on{background:#fff;color:#000}
+.status{margin-left:auto;display:flex;align-items:center;gap:8px;padding:0 16px;border-left:2px solid #fff}
+.status i{width:10px;height:10px;background:#555}
+.status.on i{background:var(--sig)}
+
+.shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100%}
+.mid{border-right:4px solid #fff;padding:28px clamp(16px,2.4vw,36px) 60px}
+.right{position:sticky;top:56px;height:calc(100vh - 56px);display:flex;flex-direction:column;padding:16px clamp(14px,2vw,28px) 16px;background:var(--paper)}
+@media(max-width:860px){.top{position:static}.shell{grid-template-columns:minmax(0,1fr)}.right{position:static;height:auto;order:1;border-bottom:4px solid #fff}.mid{order:2;border-right:0}#map{height:min(105vw,500px)!important;flex:none!important}.status{display:none}.top nav a{padding:0 10px;min-height:44px}}
+
+h1{font-size:clamp(34px,4.4vw,60px)}
+.lede{font-size:16px;margin-top:16px;max-width:52ch}
+.sec{margin-top:40px;border-top:4px solid #fff;padding-top:12px}
+.sec>.cap{display:flex;justify-content:space-between;gap:12px;margin-bottom:14px}
+.grid{display:grid;border:3px solid #fff;margin-top:22px}
+.grid.two{grid-template-columns:1fr 1fr}
+.grid button{background:#000;border:0;border-right:3px solid #fff;padding:12px 14px;text-align:left;min-height:60px;line-height:1.25;font-weight:700;text-transform:uppercase}
+.grid button:last-child{border-right:0}
+.grid button span{display:block;font-size:12px;font-weight:400;text-transform:none;margin-top:4px}
+.grid button[aria-pressed=true]{background:#fff;color:#000}
+
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));border:2px solid #fff;margin-bottom:20px}
+.tabs button{background:#000;border:0;border-right:2px solid #fff;padding:8px;min-height:44px;font-size:13px;font-weight:600;text-transform:uppercase}
+.tabs button:last-child{border-right:0}
+.tabs button.on{background:#fff;color:#000}
+.tabs button.done{text-decoration:line-through}
+.q{font-size:20px;font-weight:700;margin-bottom:6px;line-height:1.3}
+.qh{color:var(--mute);margin-bottom:16px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid #fff;background:#000;padding:7px 12px;min-height:42px;font-size:14px}
+.chip[aria-pressed=true]{background:#fff;color:#000}
+.chip:hover{box-shadow:3px 3px 0 #fff}
+.opt{display:grid;border:2px solid #fff}
+.opt button{background:#000;border:0;border-bottom:2px solid #fff;text-align:left;padding:12px 14px;min-height:50px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-weight:600}
+.opt button:last-child{border-bottom:0}
+.opt button span{color:var(--mute);font-size:13px;text-align:right;font-weight:400}
+.opt button[aria-pressed=true]{background:#fff;color:#000}
+.opt button[aria-pressed=true] span{color:#555}
+.nav2{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:20px}
+.btn{background:#fff;color:#000;border:3px solid #fff;padding:9px 18px;min-height:46px;font-weight:700;text-transform:uppercase;font-size:14px}
+.btn:hover{box-shadow:4px 4px 0 var(--sig)}
+.btn.ghost{background:#000;color:#fff}
+.btn:disabled{opacity:.3;cursor:default;box-shadow:none}
+label.f{display:block;margin:14px 0 6px;font-weight:600;font-size:13px;text-transform:uppercase}
+input[type=text],select,textarea{width:100%;border:2px solid #fff;background:#000;padding:10px 12px;font-size:16px;min-height:46px}
+textarea{min-height:90px;resize:vertical}
+input[type=range]{width:100%;accent-color:#fff;height:30px}
+.rangel{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.comp,.comphead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) 44px;gap:8px;align-items:center;margin-bottom:8px}
+.x{border:2px solid #fff;background:#000;height:44px;font-size:18px}
+.sq{display:grid;border:2px solid #fff}
+.sq .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-bottom:2px solid #fff}
+.sq .r:last-child{border-bottom:0}
+.sq .r b{display:block;text-transform:uppercase}
+.sq .r span{font-size:12px;color:var(--mute)}
+.tri{display:grid;grid-template-columns:repeat(3,56px);border:2px solid #fff}
+.tri button{background:#000;border:0;border-right:2px solid #fff;min-height:40px;font-size:13px;font-weight:600}
+.tri button:last-child{border-right:0}
+.tri button[aria-pressed=true]{background:#fff;color:#000}
+
+.list{display:grid;border:3px solid #fff}
+.rw{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;border-bottom:2px solid #fff;padding-right:10px}
+.rw:last-child{border-bottom:0}
+.row{display:grid;grid-template-columns:30px minmax(0,1fr) 110px;gap:12px;align-items:center;background:transparent;border:0;padding:12px 10px;text-align:left;width:100%;min-height:58px;counter-increment:rk}
+.list{counter-reset:rk}
+.row .d{display:none}
+.row::before{content:counter(rk);font-family:"Archivo Black",sans-serif;font-size:20px}
+.row b{font-weight:700;display:block;line-height:1.3}
+.row span.s{font-size:12px;color:var(--mute)}
+.rw:has(.row[aria-current=true]){background:#fff;color:#000}
+.rw:has(.row[aria-current=true]) .s{color:#555}
+.rw:has(.row[aria-current=true]) .track{background:#ccc}.rw:has(.row[aria-current=true]) .track i{background:#000}
+.meter{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.meter em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums;width:28px;text-align:right}
+.track{flex:1;height:10px;background:#333;position:relative}
+.track i{position:absolute;inset:0 auto 0 0;background:#fff}
+.tag{font-size:11px;background:var(--sig);color:#000;padding:0 5px;margin-left:6px;vertical-align:2px;text-transform:uppercase}
+.inv{background:var(--sig);border:2px solid #fff;color:#000;padding:7px 12px;min-height:40px;font-size:13px;font-weight:700;text-transform:uppercase;white-space:nowrap}
+.inv:hover{box-shadow:3px 3px 0 #fff}
+@media(max-width:560px){.row{grid-template-columns:24px minmax(0,1fr) 36px}.row .track{display:none}.inv{padding:6px 8px}}
+.selbar{display:flex;align-items:stretch;border:3px solid #fff;background:#000;margin-bottom:12px}
+.selbar span{flex:1;padding:10px 12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;align-self:center}
+.selbar .btn{background:var(--sig);border:0;border-left:3px solid #fff;white-space:nowrap}
+
+.panel{border:3px solid #fff;padding:18px;margin-top:20px;box-shadow:8px 8px 0 #fff}
+.panel .top2,.panel>.top{display:flex;justify-content:space-between;gap:12px;align-items:start;border-bottom:2px solid #fff;padding-bottom:12px}
+.panel h3{font-size:26px}
+.panel .k{color:var(--mute);font-size:13px;margin-top:6px}
+.big{font-family:"Archivo Black",sans-serif;font-size:52px;line-height:.9;text-align:right;color:var(--sig)}
+.big small{display:block;font:600 11px "IBM Plex Mono",monospace;text-transform:uppercase;color:#fff;margin-top:6px}
+.meters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:14px 0;border-bottom:2px solid #fff}
+.meters b{display:block;font-family:"Archivo Black",sans-serif;font-size:28px;font-weight:400}
+.meters .track{margin-top:6px}
+.panel dl{margin:0;display:grid}
+.panel dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid #fff}
+@media(max-width:560px){.panel dl div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.panel dt{font-weight:700;font-size:12px;text-transform:uppercase}
+.panel dd{margin:0}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px 14px;padding:12px 0;border-bottom:2px solid #fff}
+.checks span{display:flex;align-items:center;gap:8px;font-size:14px;text-transform:uppercase;font-weight:600}
+.checks i{width:12px;height:12px;border:2px solid #fff;flex:none}
+.checks .y i{background:#fff}
+.checks .n{color:#999;text-decoration:line-through}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.short{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;align-items:center}
+
+.heat{display:grid;grid-template-columns:minmax(120px,170px) repeat(4,minmax(0,1fr));gap:0;align-items:stretch;border:3px solid #fff}
+.heat .h{font-size:11px;font-weight:700;text-transform:uppercase;padding:6px;border-bottom:2px solid #fff;border-left:2px solid #fff}
+.heat>span:first-child{border-bottom:2px solid #fff}
+.heat .rl{font-size:13px;padding:4px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid #fff;display:flex;align-items:center}
+.heat .rl i{display:none!important}
+.cell{border:0;border-left:2px solid #fff;border-bottom:1px solid #fff;height:30px;background:#000;font:700 12px "IBM Plex Mono",monospace;color:#fff}
+.cell:hover,.cell.sel{outline:3px solid #fff;outline-offset:-3px}
+.cell.none{background:repeating-linear-gradient(45deg,#000 0 4px,#fff 4px 5px);cursor:default}
+.hkey{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:12px;flex-wrap:wrap}
+.hkey i{display:inline-block;width:16px;height:16px;border:2px solid #fff}
+
+.gaps{display:grid;border:3px solid #fff}
+.gap{display:grid;grid-template-columns:minmax(0,1fr);padding:14px 16px;border-bottom:2px solid #fff}
+.gap:last-child{border-bottom:0}
+.gap .d{display:none}
+.gap .k{font-size:11px;font-weight:700}
+.gap h3{font-size:20px;margin:6px 0 6px}
+.gap p+p{margin-top:6px}
+
+.bars{display:grid;gap:8px}
+.bars .b{display:grid;grid-template-columns:120px minmax(0,1fr) 56px;gap:12px;align-items:center;font-size:13px;font-weight:700;text-transform:uppercase}
+.bars .t{height:18px;border:2px solid #fff;position:relative}
+.bars .t i{position:absolute;inset:0 auto 0 0}
+.bars em{font-style:normal;text-align:right}
+
+.method{display:grid;border:3px solid #fff}
+.method div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:12px;border-bottom:2px solid #fff}
+.method div:last-child{border-bottom:0}
+@media(max-width:560px){.method div{grid-template-columns:minmax(0,1fr);gap:4px}}
+.method b{font-weight:700;text-transform:uppercase}
+
+.rhead{font-size:12px;line-height:1.6;margin-bottom:10px;border:3px solid #fff;background:#fff;color:#000;padding:8px 12px}
+.rhead .sub{color:var(--sig)}
+#map{flex:1;width:100%;min-height:300px;display:block;background:#000;border:3px solid #fff}
+#map text{font-family:"IBM Plex Mono",monospace}
+.rfoot{margin-top:12px}
+.legend{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0;font-size:13px;border:3px solid #fff;background:#000}
+.legend>*{padding:4px 8px;border-bottom:1px solid #fff}
+.legend .cap{font-size:11px;background:#fff;color:#000!important}
+.legend span{display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.legend i{display:none}
+.legend em{font-style:normal;font-weight:700;text-align:right}
+#hist,#mini{display:none}
+.deep{margin-top:12px;border:3px solid #fff;background:#000;padding:10px 12px;display:none;gap:12px;align-items:center;flex-wrap:wrap}
+.deep.on{display:flex}
+.deep p{flex:1 1 220px;font-size:13px}
+.srcs{font-size:12px;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#000;border:3px solid var(--sig);padding:8px 14px;font-size:14px;opacity:0;pointer-events:none;z-index:50}
+.toast.on{opacity:1}
+
+.dos{position:fixed;inset:0;z-index:40;background:#000;overflow-y:auto}
+.dhead{position:sticky;top:0;z-index:2;background:#000;border-bottom:4px solid #fff;display:flex;align-items:center;gap:16px;padding:10px max(2vw,14px);flex-wrap:wrap}
+.dhead .rainbow{display:none}
+.dbody{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+@media(max-width:900px){.dbody{grid-template-columns:minmax(0,1fr)}.dside{order:-1;position:static!important;height:auto!important;border-left:0!important;border-bottom:4px solid #fff}}
+.dmain{padding:26px max(2.4vw,16px) 80px}
+.dside{border-left:4px solid #fff;padding:20px max(2vw,14px);position:sticky;top:70px;height:calc(100vh - 70px);display:flex;flex-direction:column;gap:12px;background:var(--paper)}
+#dosMap{width:100%;flex:1;min-height:280px;background:#000;border:3px solid #fff}
+#dosMap text{font-family:"IBM Plex Mono",monospace}
+.dmain h1{font-size:clamp(30px,4vw,54px);margin:10px 0 12px}
+.dline{display:flex;gap:0;flex-wrap:wrap;border:3px solid #fff;width:fit-content;max-width:100%}
+.dline span{padding:6px 10px;border-right:2px solid #fff;font-size:13px}
+.dline span:last-child{border-right:0}
+.dline b{font-weight:700}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));border:3px solid #fff;background:#000}
+.figs div{padding:10px;border-right:2px solid #fff}
+.figs div:last-child{border-right:0}
+.figs b{display:block;font-family:"Archivo Black",sans-serif;font-size:26px;font-weight:400;line-height:1.1}
+.figs span{font-size:12px;text-transform:uppercase}
+.ritem{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:start;padding:10px 12px;border:2px solid #fff;margin-top:-2px;text-decoration:none;background:#000}
+.ritem b{font-weight:700;display:block;line-height:1.35}
+.ritem span{font-size:12px;color:var(--mute)}
+.ritem em{font-style:normal;font-size:12px;font-weight:700;text-transform:uppercase;white-space:nowrap}
+a.ritem:hover{background:#fff;color:#000}a.ritem:hover span{color:#555}
+.ico{width:18px;height:18px;margin-top:2px}
+.steps30{counter-reset:s;display:grid;border:3px solid #fff}
+.steps30 div{display:grid;grid-template-columns:44px minmax(0,1fr);padding:10px 12px;border-bottom:2px solid #fff}
+.steps30 div:last-child{border-bottom:0}
+.steps30 div::before{counter-increment:s;content:"W" counter(s);font-family:"Archivo Black",sans-serif;color:var(--sig)}
+.scanbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:3px solid #fff;padding:10px 12px;margin-top:18px;background:var(--paper)}
+.scanbar p{flex:1 1 220px;font-size:13px}
+.pulse{width:12px;height:12px;background:var(--sig);animation:p .6s infinite steps(2)}
+@keyframes p{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+
+/* v4: map, circuit, animation */
+.mapwrap{position:relative;flex:1;display:flex;min-height:300px}
+.mapwrap #map{flex:1}
+.tip{position:absolute;pointer-events:none;background:#fff;color:#000;border:2px solid #fff;padding:6px 9px;font-size:13px;font-weight:700;max-width:260px;z-index:3;box-shadow:4px 4px 0 var(--sig);opacity:0;transition:opacity .12s}
+.tip.on{opacity:1}
+.tip span{display:block;font-weight:400;font-size:12px}
+.maptools{display:flex;border:3px solid #fff;margin-bottom:10px}
+.maptools button{flex:1;background:#000;border:0;border-right:2px solid #fff;min-height:40px;font-size:12px;font-weight:700;text-transform:uppercase}
+.maptools button:last-child{border-right:0}
+.maptools button[aria-pressed=true]{background:#fff;color:#000}
+#map .sq{cursor:pointer}
+#map .sq:hover rect{stroke:var(--sig)}
+#map.anim .sq,#map.anim .dot{animation:pop .45s cubic-bezier(.2,1.6,.4,1) both;transform-box:fill-box;transform-origin:center}
+#map .selring{animation:ring 1.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{transform:scale(0);opacity:0}}
+@keyframes ring{from{transform:scale(.6);opacity:1}to{transform:scale(1.8);opacity:0}}
+.list.anim .rw{animation:slide .35s ease-out both}
+@keyframes slide{from{transform:translateX(-14px);opacity:0}}
+.dos:not([hidden]){animation:dosin .28s ease-out}
+@keyframes dosin{from{transform:translateY(16px);opacity:0}}
+h1.rev{animation:rev .7s steps(8) both}
+@keyframes rev{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.btn,.inv,.chip{transition:transform .08s,box-shadow .08s}
+.btn:active,.inv:active{transform:translate(2px,2px);box-shadow:none}
+
+.dbody2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+@media(max-width:980px){.dbody2{grid-template-columns:minmax(0,1fr)}.board{position:static!important;height:auto!important;border-right:0!important;border-bottom:4px solid #fff}.bscroll{flex:none!important;height:62vh!important}}
+.board{position:sticky;top:66px;height:calc(100vh - 66px);border-right:4px solid #fff;display:flex;flex-direction:column}
+.boardbar{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:3px solid #fff;flex-wrap:wrap}
+.boardbar .cap{margin-right:auto}
+.bscroll{flex:1;overflow:auto;background:#000 radial-gradient(#2a2a2a 1px,transparent 1.4px) 0 0/18px 18px}
+#tree{display:block}
+#tree text{font-family:"IBM Plex Mono",monospace}
+#tree .node{cursor:pointer}
+#tree .node:focus{outline:none}
+#tree .node:focus-visible rect.body{stroke:var(--sig);stroke-width:4}
+#tree .node:hover rect.body{stroke:var(--sig)}
+#tree .new{animation:pop .5s cubic-bezier(.2,1.5,.4,1) both;transform-box:fill-box;transform-origin:left center}
+#tree .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .6s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+#tree .flow{stroke-dasharray:3 15;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-18}}
+#tree .grow{cursor:pointer}
+#tree .grow:hover rect{fill:var(--sig)}
+#tree .busy{animation:blink .5s steps(2) infinite}
+@keyframes blink{to{opacity:.2}}
+.funnel{border-top:3px solid #fff;padding:10px 14px;display:grid;gap:4px;max-height:30vh;overflow:auto}
+.funnel .fr{display:grid;grid-template-columns:70px minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:12px;cursor:pointer;background:none;border:0;padding:2px 0;text-align:left}
+.funnel .fb{height:16px;background:#fff;position:relative;overflow:hidden;white-space:nowrap;color:#000;font-weight:700;font-size:11px;padding:0 6px;line-height:16px;text-overflow:ellipsis}
+.funnel .fr.on .fb{background:var(--sig)}
+.funnel em{font-style:normal;text-align:right;font-weight:700}
+.np{border:3px solid #fff;padding:18px;box-shadow:8px 8px 0 var(--sig);margin-bottom:30px}
+.np h2{font-size:clamp(24px,2.6vw,34px);margin:8px 0 12px}
+.verd{display:flex;flex-wrap:wrap;border:3px solid #fff;margin:10px 0 14px;width:fit-content;max-width:100%}
+.verd span{padding:6px 10px;border-right:2px solid #fff;font-size:12px;font-weight:700;text-transform:uppercase}
+.verd span:last-child{border-right:0}
+.verd .v{background:var(--sig);color:#000}
+.verd .v.w{background:#fff}
+.lesson{border-left:6px solid var(--sig);padding:8px 14px;margin:14px 0;background:var(--paper)}
+.lesson b{display:block;text-transform:uppercase;font-size:13px;margin-bottom:4px}
+.hw{border:2px dashed #fff;padding:10px 14px;margin:14px 0}
+.hw b{display:block;text-transform:uppercase;font-size:12px;margin-bottom:4px;color:var(--sig)}
+.depthbar{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin-top:6px}
+.depthbar i{height:8px;background:#333}
+.depthbar i.on{background:var(--sig)}
+.nod{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;border:3px solid #fff;padding:12px 14px;margin:0 0 18px;box-shadow:6px 6px 0 var(--sig)}
+.nod b{display:block;text-transform:uppercase;font-size:12px;color:var(--sig)}
+.verdbig{display:flex;align-items:center;gap:10px;margin:12px 0;flex-wrap:wrap}
+.verdbig b{background:var(--sig);color:#000;padding:4px 10px;font-weight:700;text-transform:uppercase}
+.verdbig b.w{background:#fff}
+.reasons{display:grid;gap:4px;font-size:13px;margin-bottom:8px}
+.reasons span::before{content:"▪ ";color:var(--sig)}
+@media(prefers-reduced-motion:reduce){#map.anim .sq,#map.anim .dot,#map .selring,.list.anim .rw,.dos:not([hidden]),h1.rev,#tree .new,#tree .draw,#tree .flow,#tree .busy{animation:none!important}#tree .draw{stroke-dashoffset:0}}
+
+.hero-c{display:block;width:100%;height:140px;margin-top:22px;border:3px solid #fff;background:#000 radial-gradient(#262626 1px,transparent 1.4px) 0 0/16px 16px;cursor:pointer}
+.hero-c .tr{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s ease-out forwards}
+.hero-c .pad{animation:pop .4s cubic-bezier(.2,1.6,.4,1) both;transform-box:fill-box;transform-origin:center}
+.hero-c .fl{stroke-dasharray:3 14;animation:flow 1s linear infinite}
+.cmp{display:grid;gap:6px;margin:14px 0}
+.cmp .cr{display:grid;grid-template-columns:minmax(0,1fr) 90px 90px;gap:8px;align-items:center;font-size:12px;background:none;border:0;padding:4px 0;text-align:left;border-bottom:1px solid #333}
+.cmp .cr b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmp .mb{height:10px;background:#222;position:relative}
+.cmp .mb i{position:absolute;inset:0 auto 0 0;background:#fff}
+.cmp .mb.o i{background:var(--sig)}
+.cmp .best b{color:var(--sig)}
+.circs{display:grid;border:3px solid #fff}
+.circ{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 12px;border-bottom:2px solid #fff;background:none;border-left:0;border-right:0;border-top:0;text-align:left;width:100%}
+.circ:last-child{border-bottom:0}
+.circ:hover{background:#fff;color:#000}
+.circ .dp{display:grid;grid-template-columns:repeat(6,10px);gap:2px}
+.circ .dp i{height:10px;background:#333}.circ .dp i.on{background:var(--sig)}
+.lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));border:3px solid #fff}
+.lessons div{padding:12px;border-right:2px solid #fff;border-bottom:2px solid #fff}
+.lessons div.lock{color:#666}
+.lessons b{display:block;text-transform:uppercase;font-size:12px;color:var(--sig);margin-bottom:4px}
+.lessons div.lock b{color:#666}
+@media(prefers-reduced-motion:reduce){.hero-c .tr,.hero-c .pad,.hero-c .fl{animation:none!important;stroke-dashoffset:0}}
+
+.ask{border:3px solid #fff;margin:14px 0}
+.ask form{display:flex}
+.ask input{border:0!important;flex:1}
+.ask button{border:0;border-left:3px solid #fff;background:#fff;color:#000;font-weight:700;padding:0 14px;text-transform:uppercase;font-size:12px}
+.ask .ans{padding:10px 14px;border-top:2px solid #fff;font-size:14px;white-space:pre-wrap}
+.ask .qs{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-top:2px solid #fff}
+.ask .qs button{border:1px solid #fff;background:#000;color:#fff;font-size:12px;padding:4px 8px;text-transform:none;font-weight:400}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border:3px solid #fff}
+.gloss div{padding:10px 12px;border-right:2px solid #fff;border-bottom:2px solid #fff}
+.gloss b{display:block;color:var(--sig);text-transform:uppercase;font-size:12px}
+@media(max-width:600px){.dhead{gap:8px;padding:8px 12px}.dhead .btn{min-height:40px;padding:6px 10px;font-size:12px}#briefBtn{margin-left:auto!important}.dhead>.cap{display:none}.boardbar .small{display:none}.boardbar .btn{min-height:38px;padding:4px 10px;font-size:12px}.board{top:0}}
+</style>
+</head>
+<body>
+<noscript><div style="padding:24px;max-width:760px"><h2>Lacuna</h2><p>Lacuna is a free niche finder for founders. Answer a few questions about your skills, budget and the secret you believe, and it maps small, open markets one company could own. Competition is for losers.</p>
+<p>Lacuna needs JavaScript to draw the market map. Turn it on to answer the questionnaire and see your candidate niches.</p></div></noscript>
+<div class="shell">
+<header class="top">
+  <a class="logo" href="#top">LACUNA</a>
+  <nav aria-label="Sections">
+    <a href="#top" class="on">Questions</a>
+    <a href="#results">Candidates</a>
+    <a href="#market" id="navheat">Market</a>
+    <a href="#seven" id="navseven">Seven questions</a>
+    <a href="#circuits">Circuits</a><a href="#method">Method</a>
+    <a href="#reset" id="navstart">Reset</a>
+  </nav>
+  <div class="status cap" id="status"><i></i><span id="statustxt">Built-in data</span></div>
+  <span id="srchtxt" hidden></span><svg id="mini" hidden></svg>
+</header>
+
+<main class="mid" id="top">
+  <h1 class="rev">Find a market you can own, not one you have to fight for.</h1>
+  <p class="lede">Competition is for losers. Lacuna finds small, open markets where one company could win outright, then helps you branch into narrower niches until you find one you can own.</p>
+  <svg class="hero-c" id="heroC" role="button" tabindex="0" aria-label="Grow your first circuit"></svg>
+  <div class="grid two" role="group" aria-label="Choose your path">
+    <button id="pa" aria-pressed="true">Going from zero to one<span>I don't have a business yet</span></button>
+    <button id="pb" aria-pressed="false">Escaping competition<span>I already run a business</span></button>
+  </div>
+
+  <section class="sec" id="form" style="margin-top:28px">
+    <div class="cap"><span id="formcap">Questions</span><span class="mute" id="stepn"></span></div>
+    <div class="tabs" id="steps"></div>
+    <div id="stepbody"></div>
+    <div class="nav2"><button class="btn ghost" id="back">Back</button><span class="small mute" id="sampleNote">Example answers loaded</span><button class="btn" id="next">Next</button></div>
+  </section>
+
+  <section class="sec" id="results">
+    <div class="cap"><span id="restitle">Monopoly candidates, ranked</span><span class="mute" id="rescount"></span></div>
+    <p class="mute small" id="ressub" style="margin:-6px 0 14px"></p>
+    <div id="resA">
+      <div class="nod" id="nod"></div><div class="list" id="list"></div>
+      <div class="short" id="short"></div>
+      <div class="panel" id="detail" aria-live="polite"></div>
+    </div>
+    <div id="resB" hidden><button class="btn" id="divebiz" style="background:var(--sig);margin-bottom:16px">Investigate your market →</button><div class="gaps" id="gaps"></div></div>
+  </section>
+
+  <section class="sec" id="seven" hidden>
+    <div class="cap"><span>The seven questions</span><span class="mute" id="sevtotal"></span></div>
+    <div class="bars" id="sevbars"></div>
+    <p class="mute small" id="sevnote" style="margin-top:14px"></p>
+  </section>
+
+  <section class="sec" id="market">
+    <div class="cap"><span>Competition, by market and customer</span><span class="mute">Tap a square</span></div>
+    <div style="overflow-x:auto"><div class="heat" id="hgrid" style="min-width:480px"></div></div>
+    <div class="hkey"><span>Crowded</span><i style="background:#000"></i><i style="background:#5c1200"></i><i style="background:#a82000"></i><i style="background:#ff2d00"></i><span>Open</span><i style="background:repeating-linear-gradient(45deg,#000 0 4px,#fff 4px 5px);margin-left:14px"></i><span>Not mapped</span></div>
+  </section>
+
+  <section class="sec" id="circuits">
+    <div class="cap"><span>Your circuits</span><span class="mute" id="circN"></span></div>
+    <div id="circList"></div>
+    <div class="cap" style="margin:22px 0 10px"><span>Field guide: lessons unlocked as you branch</span><span class="mute" id="lessN"></span></div>
+    <div class="lessons" id="lessons"></div>
+  </section>
+  <section class="sec" id="method">
+    <div class="cap"><span>How Lacuna scores</span></div>
+    <div class="method">
+      <div><b>Monopoly</b><p class="mute">How open the market is today. Crowded categories score low however big they are, because competition drives profits to zero.</p></div>
+      <div><b>Start small</b><p class="mute">Small, specific markets aren't penalized. Owning a niche outright beats a sliver of a huge one, and it's where you expand from.</p></div>
+      <div><b>Moat</b><p class="mute">Each niche gets the moat it could most plausibly build: proprietary technology, network effects, economies of scale or brand.</p></div>
+      <div><b>Fit</b><p class="mute">Your skills, budget, interests and customers. Distribution counts: a great product nobody can sell to isn't a business.</p></div>
+      <div><b>Secret</b><p class="mute">The truth you believe that few agree with. Deep scan uses it to look for niches the built-in map doesn't contain.</p></div>
+    </div>
+    <p class="mute small" style="margin-top:16px">Openness and demand in the built-in map are editorial estimates for this prototype, not live market data. Ideas drawn from Peter Thiel's Zero to One.</p>
+  </section>
+</main>
+
+<section class="right" aria-label="Map">
+  <div class="rhead cap" id="rhead"></div><div class="selbar" id="selbar"><span id="selname"></span><button class="btn" id="selinv">Investigate →</button></div>
+  <div class="maptools" id="maptools" role="group" aria-label="Map filter"><button data-mf="top" aria-pressed="true">Top 10</button><button data-mf="mine" aria-pressed="false">My markets</button><button data-mf="all" aria-pressed="false">Everything</button></div><div class="mapwrap"><svg id="map" role="img" aria-label="Market map" tabindex="0"></svg><div class="tip" id="tip"></div></div>
+  <div class="rfoot">
+    <div class="legend" id="legend"></div>
+    <svg id="hist" aria-hidden="true"></svg>
+  </div>
+  <div class="deep" id="deep"><p id="deeptext"></p><button class="btn" id="deepbtn">Run deep scan</button></div>
+  <div class="srcs" id="srcs"></div>
+</section>
+</div>
+<div class="dos" id="dos" hidden role="dialog" aria-modal="true" aria-labelledby="dosT">
+  <div class="dhead"><button class="btn ghost" id="dosBack">← Candidates</button><span class="cap">Niche circuit</span><span class="cap mute" id="dosStatus"></span><button class="btn ghost" id="briefBtn" style="margin-left:auto">Copy full brief</button></div>
+  <div class="dbody2">
+    <section class="board" aria-label="Niche circuit">
+      <div class="boardbar"><span class="cap">Grow the circuit</span><span class="small mute">Tap a chip. Grow it into narrower niches.</span><button class="btn ghost" id="treeCenter">Center</button><button class="btn ghost" id="treeCopy">Copy path</button></div>
+      <div class="bscroll" id="bscroll"><svg id="tree" role="img" aria-label="Branching tree of niches"></svg></div>
+      <div class="funnel" id="funnel"></div>
+    </section>
+    <div class="dmain"><div id="nodePanel" aria-live="polite"></div><div id="dosMain"></div></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const IND={health:'Health & wellness',fin:'Money & finance',edu:'Education & skills',food:'Food & drink',home:'Home & property',pets:'Pets',climate:'Climate & energy',creator:'Creator economy',b2b:'Business software',retail:'Retail & ecommerce',travel:'Travel & events',care:'Family & elder care',legal:'Legal & compliance',trades:'Skilled trades',agri:'Farming & food supply'};
+const COL={health:'#fff',fin:'#fff',edu:'#ffd84a',food:'#ffa03a',home:'#9b7bff',pets:'#ff2d00',climate:'#ff2d00',creator:'#ff9fb0',b2b:'#4f8cff',retail:'#ffc27a',travel:'#7fd4ff',care:'#c6a2ff',legal:'#d8d8d8',trades:'#e6b25a',agri:'#a5e87a'};
+const SEG={c:'Consumers',smb:'Small businesses',ent:'Larger companies',gov:'Public sector'};
+const SK={code:'Software',design:'Design',sales:'Sales',marketing:'Marketing & content',ops:'Operations',finance:'Finance',health:'Health & fitness',teaching:'Teaching & coaching',trades:'Hands-on trade',writing:'Writing',data:'Data & analytics',community:'Community building'};
+const BUD=['Under $1k','$1k to $10k','$10k to $50k','$50k or more'];
+const RISK={safe:['Proven','Real demand first, smaller upside'],bal:['Balanced','Weigh openness and demand evenly'],bold:['Contrarian','Emptiest markets, even if unproven']};
+const SEVEN=[['eng','Engineering','Is your product 10x better than the next best option, not just a little?'],['time','Timing','Is now the right time to start this business?'],['mono','Monopoly','Are you starting with a big share of a small market?'],['ppl','People','Do you have the right team?'],['dist','Distribution','Do you have a way to deliver the product, not just make it?'],['dur','Durability','Will your position still be defensible in 10 and 20 years?'],['sec','Secret','Have you found a unique opportunity that others don\'t see?']];
+const PAINS={price:['Too expensive','A cheaper, narrower plan','Strip the product to the one job most buyers use and price it for the long tail the leaders overcharge.',15,70],complex:['Too complicated','A radically simpler tool','Win the buyers who churned during onboarding: one screen, set up in ten minutes.',35,55],support:['Poor support','Done-for-you service tier','Bundle setup and ongoing help. Customers who hate the support queue will pay more for a person.',80,55],niche:['Not built for my niche','A vertical version','Pick the sub-segment that keeps asking for workarounds and build only for them. That small market is one you can own.',55,90],local:['No local option','A local, in-person offer','Online leaders can\'t show up in person. Own one city first, then the next.',60,75],slow:['Slow to get results','Speed as the product','Promise a result in days, not weeks, and design the whole offer around that promise.',60,45],integr:['Doesn\'t connect to my tools','The connector play','Plug into the tools buyers already live in instead of asking them to switch.',45,60],dated:['Outdated and clunky','A modern rebuild','A younger buyer is arriving. Match their taste while incumbents can\'t change fast.',50,40]};
+
+const D=[
+['Strength coaching for menopause','health','c',30,74,3,1,['health','marketing','community'],'Fitness content targets people in their twenties and thirties; perimenopausal women get generic plans or symptom trackers with no training.','A few symptom-tracking apps and individual coaches; no dominant training brand.','Run one paid 8-week strength cohort inside an existing community and record every question asked.'],
+['Another meditation app','health','c',93,64,4,3,['code','design'],'Very little. Two household brands and hundreds of clones split attention and app-store ads.','Calm, Headspace and many lookalikes.','Only enter with a distribution edge, such as an employer or clinic channel.'],
+['Rehab plans for amateur athletes','health','c',40,62,3,2,['health','code'],'Physio ends when insurance does. Weekend runners and climbers improvise their return to sport from videos.','Clinic chains and general fitness apps.','Partner with two physios to sell a return-to-sport plan per injury type.'],
+['Occupational health for small trade firms','health','smb',27,58,3,2,['health','sales','ops'],'Large employers buy occupational health; 5 to 50 person firms skip it until an injury or inspection.','Enterprise providers who don\'t sell below 250 staff.','Offer a flat-fee annual check and compliance pack to local builders.'],
+['No-show reduction for independent dentists','health','smb',46,66,3,2,['code','sales'],'Practice software has reminders, but no one owns the problem end to end with waitlists and deposits.','Practice-management suites with basic reminders.','Sell a done-for-you rebooking service billed per recovered appointment.'],
+['Personal budgeting app','fin','c',90,60,4,3,['code','design'],'Crowded, hard to monetize, and bank apps now include most of it for free.','Bank apps, several well-funded budgeting startups.','Avoid unless you serve a group the big apps ignore.'],
+['Bookkeeping for multi-platform creators','fin','smb',34,68,3,2,['finance','code'],'Creators get paid by six platforms in four currencies; generic accounting tools and accountants don\'t understand the income mix.','Generic small-business accounting software.','Start as a monthly service for 20 creators, automate the parts you repeat.'],
+['Estate admin help for executors','fin','c',21,65,4,1,['finance','ops','writing'],'An executor faces dozens of admin tasks once in a lifetime. Law firms are expensive and software barely exists.','Solicitors and probate firms; a handful of early startups.','Publish a free step-by-step checklist, then sell a guided service for the hardest parts.'],
+['Payroll for 1 to 10 person teams','fin','smb',86,72,5,4,['code','finance'],'Demand is huge but regulation and incumbents make it expensive to enter.','Several large payroll platforms plus accounting suites.','Only viable as a feature inside a vertical product.'],
+['Tax filing for cross-border remote workers','fin','c',37,61,3,2,['finance'],'Digital nomads and remote employees with two tax residencies fall between local accountants.','Expat tax specialists, mostly US-focused.','Pick one country pair and become the obvious specialist.'],
+['Coding bootcamps','edu','c',86,44,3,3,['teaching','code'],'Saturated, and graduate job outcomes have weakened.','Many bootcamps and free online courses.','Skip, or narrow to employer-funded reskilling.'],
+['Trades apprenticeship prep','edu','c',23,63,3,2,['trades','teaching'],'Trades face labour shortages, yet there is little structured help to get school leavers apprenticeship-ready.','Colleges and scattered YouTube channels.','Run a paid weekend course with a local contractor who hires graduates.'],
+['AI training for small teams','edu','smb',55,77,4,1,['teaching','sales'],'Every small firm wants it; most offers are generic webinars or enterprise programs.','Consultancies, online course platforms, solo trainers.','Package one half-day workshop for a single industry, such as accountants.'],
+['Homeschool co-op management','edu','c',19,52,2,1,['code','community','ops'],'Co-ops run on group chats and spreadsheets for schedules, fees and teacher rotas.','Generic scheduling tools.','Build a simple shared calendar and fee tracker for three co-ops for free, then charge.'],
+['Workplace language training for frontline staff','edu','ent',30,55,3,2,['teaching','sales'],'Employers of warehouse and care workers need job-specific language skills, not general courses.','General language apps and local colleges.','Sell a 10-week on-site pilot to one logistics employer.'],
+['Meal kit delivery','food','c',91,50,4,4,['ops','marketing'],'Heavy logistics, thin margins and a few dominant brands.','Several national meal-kit brands.','Avoid without a niche diet and existing audience.'],
+['Allergen-safe catering for schools','food','gov',24,58,2,3,['ops'],'Schools struggle to feed children with severe allergies safely; most caterers avoid the liability.','Large contract caterers with limited allergen menus.','Start with one district and a certified kitchen partner.'],
+['Commercial kitchen time-share','food','smb',33,60,3,4,['ops','sales'],'Food startups can\'t afford their own kitchen; existing shared kitchens are full or far away.','A few commissary kitchens per city.','Rent unused restaurant kitchens during off-hours and broker the slots.'],
+['Food waste analytics for restaurants','food','smb',42,59,3,2,['data','code','sales'],'Enterprise tools exist for chains; independents still guess at waste.','Enterprise waste trackers built for chains.','Offer a camera-free, phone-based waste log with a weekly cost report.'],
+['Home maintenance plan for first-time buyers','home','c',30,66,4,2,['trades','ops','marketing'],'New owners don\'t know what to service when, and tradespeople don\'t want small jobs.','Handyman marketplaces and warranty plans.','Sell an annual plan with two scheduled visits in one postcode.'],
+['Smart home installation','home','c',63,57,3,2,['trades'],'Moderately crowded and price-competitive.','Electricians, big-box installers, manufacturers.','Specialize, for example in elderly safety setups.'],
+['Aging-in-place home retrofits','home','c',25,72,4,3,['trades','sales'],'Adult children want parents safe at home; contractors rarely specialize and occupational therapists can\'t do the work.','General contractors and a few franchises.','Pair with an occupational therapist for assessments and do the installs yourself.'],
+['Cleaning ops for short-let hosts','home','smb',58,55,3,2,['ops','code'],'Several tools exist; room is in specific regions or property types.','Short-let management platforms.','Serve one holiday town with cleaning and linen as a service.'],
+['Pet food brand','pets','c',89,62,4,3,['marketing','design'],'Crowded shelf and expensive ads.','Global pet food makers and many direct-to-consumer brands.','Only with a real formulation or channel edge.'],
+['In-home care for senior pets','pets','c',26,64,3,1,['health','community'],'Older pets need medication, mobility help and company, but sitters avoid them and vets don\'t do home visits.','General pet sitters and a few mobile vets.','Train two sitters in senior-pet care and partner with one vet clinic.'],
+['Pet-friendly travel planning','pets','c',34,51,3,2,['code','marketing'],'Pet policies are buried in fine print; owners spend hours checking.','Booking-site filters and blogs.','Start with a verified guide for one region, then take bookings.'],
+['Client messaging for vet practices','pets','smb',50,57,3,2,['code','sales'],'Practices juggle reminders, results and follow-ups across tools.','Practice-management suites.','Integrate with one popular practice system and sell to its users.'],
+['Lead qualification for heat-pump installers','climate','smb',31,69,3,2,['sales','code'],'Installers drown in unqualified enquiries; subsidies make the paperwork harder.','Generic lead-gen agencies.','Offer a pre-survey and subsidy check, priced per qualified lead.'],
+['Carbon reporting for small suppliers','climate','smb',44,73,4,2,['data','finance','code'],'Big customers now ask suppliers for emissions data. Enterprise tools are too heavy for small firms.','Enterprise carbon platforms and consultancies.','Build the exact questionnaire answers one large buyer demands from its suppliers.'],
+['Electronics refurbishing and repair','climate','c',29,50,2,2,['trades','community'],'Right-to-repair rules are expanding but local, trusted repair is scarce.','Manufacturer repair and small independent shops.','Run a mail-in repair service for one product category.'],
+['EV charging for apartment buildings','climate','smb',47,70,5,4,['ops','sales'],'Renters can\'t charge at home; building owners don\'t know where to start.','Charger makers and installers.','Sell turnkey installs plus billing to small landlords.'],
+['Link-in-bio tools','creator','c',94,55,3,1,['code','design'],'Among the most cloned products on the web.','One dominant player and countless clones.','Avoid.'],
+['Sponsorship ops for micro-creators','creator','smb',38,61,3,1,['sales','ops'],'Creators with 5k to 50k followers get brand deals by DM and handle contracts badly.','Talent agencies (for big creators) and marketplaces.','Manage deals for ten creators for a cut, then productize the workflow.'],
+['Paid newsletter for a trade niche','creator','c',45,58,2,1,['writing'],'Specialist professionals pay for curated news; many trades have none.','General business newsletters.','Pick a trade you know and publish weekly for 12 weeks before charging.'],
+['UGC video for local businesses','creator','smb',41,63,3,1,['marketing','sales'],'Local shops need short video ads but can\'t find or brief creators.','Agencies and national UGC platforms.','Package five videos for a fixed price and sell door to door.'],
+['CRM for small businesses','b2b','smb',95,76,5,4,['code','sales'],'Dominated by giants and hundreds of challengers.','Large CRM vendors and many vertical CRMs.','Only as part of a vertical product.'],
+['Automation for small property managers','b2b','smb',36,67,4,2,['code','ops'],'Managers of 50 to 500 units live in email and spreadsheets between their accounting system and tenants.','Large property software suites built for big portfolios.','Automate one painful workflow, such as maintenance requests.'],
+['Procurement for mid-size manufacturers','b2b','ent',34,70,5,3,['code','sales'],'Enterprise procurement suites are too heavy; mid-size plants still buy by email.','Enterprise procurement suites.','Interview 20 plant buyers and build the purchase-order flow they describe.'],
+['AI agents for back-office work','b2b','ent',64,86,5,3,['code','data'],'Demand is real but crowding fast; room is in narrow, regulated workflows.','Large AI vendors and many startups.','Pick one regulated back-office task and own it.'],
+['Compliance training for frontline staff','b2b','ent',47,60,3,2,['teaching','design'],'Current training is long videos no one watches; mobile micro-lessons are rare.','Corporate e-learning vendors.','Rebuild one mandatory course as five-minute phone lessons.'],
+['Print-on-demand stores','retail','c',93,47,2,1,['design','marketing'],'Saturated and dependent on paid ads.','Thousands of stores on the same platforms.','Avoid.'],
+['Adaptive clothing','retail','c',27,62,3,3,['design'],'People with disabilities and limited mobility have few stylish, easy-to-wear options.','A few mainstream lines and small brands.','Design one hero product with users and sell it through disability communities.'],
+['Returns resale for indie brands','retail','smb',35,60,3,2,['ops','code'],'Small brands bin or discount returns badly; resale tools target big retailers.','Enterprise returns platforms.','Run returns resale for five brands from one warehouse shelf.'],
+['Accessible travel planning','travel','c',22,59,3,1,['ops','community'],'Travellers with disabilities must verify every detail themselves; few agencies specialize.','Small specialist agencies.','Become the trusted planner for one destination.'],
+['Group trips for small clubs','travel','c',52,54,3,2,['ops','code'],'Splitting costs and logistics is painful; several apps compete.','Trip-planning and expense-splitting apps.','Serve one kind of club, such as running clubs.'],
+['Retreats for 10 to 40 person teams','travel','ent',44,62,3,2,['ops','sales'],'Small companies want offsites but venues and agencies target large groups.','Event agencies and venue marketplaces.','Package three ready-made retreat itineraries near one city.'],
+['Family caregiver coordination','care','c',32,78,4,2,['code','health','community'],'Siblings sharing care for a parent juggle medication, visits and bills across chats.','Generic family organizers and a few care apps.','Start with a shared care log and grow with families\' requests.'],
+['Backup childcare for shift workers','care','c',20,71,4,3,['ops'],'Nurseries close before shifts end; shift workers have almost no options.','Employer-funded backup care for office workers.','Partner with one hospital to pilot evening care.'],
+['Scheduling for home-care agencies','care','smb',49,66,4,2,['code','ops'],'Agencies rota carers on spreadsheets; existing tools are clunky.','Several care-agency platforms.','Fix rota changes and missed-visit alerts first.'],
+['Immigration paperwork help','legal','c',45,72,4,1,['writing','ops'],'Applicants need guidance between DIY forms and expensive lawyers.','Law firms and a few online services.','Focus on one visa type and one language community.'],
+['Contract review for freelancers','legal','c',57,60,3,1,['writing'],'Several tools exist, though trust in automated review is low.','Freelancer platforms and AI review tools.','Partner with a lawyer for fixed-fee human review.'],
+['Compliance tracker for small landlords','legal','smb',26,59,3,1,['code','ops'],'Rules on safety certificates and deposits keep changing; landlords with one to ten units miss deadlines.','Large property suites and letting agents.','Send deadline reminders by text for a low monthly fee.'],
+['Quoting software for tradespeople','trades','smb',61,72,4,2,['code','sales'],'Many tools exist; room is in specific trades.','Field-service suites.','Pick one trade and make quoting take two minutes.'],
+['Back office for solo electricians and plumbers','trades','smb',37,68,3,1,['ops','finance'],'Solo trades lose evenings to invoices, chasing payments and certificates.','Field-service software built for teams.','Offer a virtual admin service, then automate it.'],
+['Master-to-apprentice skills marketplace','trades','c',17,49,2,1,['trades','community'],'Retiring tradespeople hold skills that disappear; learners can\'t find them.','Very few platforms.','Host weekend workshops with retired masters in one city.'],
+['Farm equipment sharing','agri','smb',25,55,3,3,['ops','community'],'Small farms can\'t justify expensive machines used a few days a year.','Co-ops and dealer rentals.','Coordinate one machine-sharing group across ten farms.'],
+['Produce from small farms to restaurants','agri','smb',35,60,3,2,['sales','ops'],'Chefs want local produce; small farms lack ordering and delivery.','Wholesalers and farmers\' markets.','Run a weekly order list for ten restaurants by text.']
+];
+const moatOf=n=>n.skills.includes('community')?'Network effects':(n.skills.includes('code')||n.skills.includes('data'))?'Proprietary technology':(n.skills.includes('ops')||n.skills.includes('trades'))?'Economies of scale':'Brand';
+const NICHES=D.map((a,i)=>({id:'n'+i,name:a[0],ind:a[1],seg:a[2],crowd:a[3],demand:a[4],size:a[5],cap:a[6],skills:a[7],gap:a[8],inc:a[9],move:a[10]})).map(n=>(n.moat=moatOf(n),n));
+
+const DEF={path:'a',step:0,a:{skills:['marketing','ops','community'],inds:['health','care','home'],budget:2,segs:['c','smb'],risk:'bal',secret:'Families caring for an aging parent will pay for coordination long before they pay for care itself.'},
+b:{name:'Fernleaf Booking',desc:'Booking and client reminders for independent hair salons',ind:'b2b',seg:'smb',price:55,focus:45,
+comps:[{n:'SalonSuite',p:80,f:35},{n:'ChairBook',p:40,f:40},{n:'StylistDesk',p:60,f:55},{n:'QuickAppoint',p:20,f:15},{n:'BigCal',p:70,f:10}],pains:['complex','support','niche'],seven:{eng:1,time:2,mono:0,ppl:1,dist:1,dur:0,sec:1}},
+sel:null,short:[],ai:[],aib:null,srcs:[],cell:null,sample:true};
+let S;
+try{const o=JSON.parse(localStorage.getItem('lacuna.v1')||'{}');S=Object.assign(structuredClone(DEF),o);S.a=Object.assign(structuredClone(DEF.a),o.a||{});S.b=Object.assign(structuredClone(DEF.b),o.b||{});S.b.seven=Object.assign({},DEF.b.seven,(o.b||{}).seven||{})}catch(e){S=structuredClone(DEF)}
+const save=()=>{try{localStorage.setItem('lacuna.v1',JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)};
+for(const k in COL)COL[k]='#fff';
+const colOf=n=>COL[n.ind]||'#fff';
+
+/* scoring */
+const allNiches=()=>NICHES.concat(S.ai);
+function score(n){
+  const a=S.a,open=100-n.crowd;
+  const w=a.risk==='safe'?[.45,.45]:a.risk==='bold'?[.75,.15]:[.6,.3];
+  const small=n.size<=3?10:n.size===4?5:0;
+  const mono=Math.round(clamp(open*w[0]+n.demand*w[1]+small,0,100));
+  const sk=n.skills.length?n.skills.filter(s=>a.skills.includes(s)).length/n.skills.length:.5;
+  const it=a.inds.length?(a.inds.includes(n.ind)?1:0):.5;
+  const bu=n.cap<=a.budget+1?1:n.cap===a.budget+2?.35:0;
+  const sg=a.segs.length?(a.segs.includes(n.seg)?1:0):.6;
+  const fit=Math.round((sk*.4+it*.3+bu*.2+sg*.1)*100);
+  return {mono,fit,open,total:Math.round(mono*.6+fit*.4)};
+}
+const ranked=()=>allNiches().map(n=>({n,s:score(n)})).sort((x,y)=>y.s.total-x.s.total);
+function checks(n,s){
+  const k=S.a.skills;
+  return [['Monopoly',s.open>=55],['Timing',n.demand>=60],['Secret',n.crowd<35],['Distribution',k.includes('sales')||k.includes('marketing')],['Engineering',n.moat==='Proprietary technology'?k.includes('code')||k.includes('data'):s.fit>=60],['Durability',n.moat!=='Brand']];
+}
+
+/* questionnaire */
+const chips=(obj,sel,key,cols)=>`<div class="chips">${Object.entries(obj).map(([k,v])=>`<button class="chip" data-t="${key}" data-v="${k}" aria-pressed="${sel.includes(k)}"${cols?` style="--c:${cols[k]}"`:''}>${esc(v)}</button>`).join('')}</div>`;
+const STEPS={
+a:[
+ ['Skills',()=>`<div class="q">What can you build or sell better than most?</div><div class="qh">Pick everything you or your co-founders can do well today.</div>${chips(SK,S.a.skills,'skills')}`],
+ ['Markets',()=>`<div class="q">Which worlds do you know from the inside?</div><div class="qh">Secrets hide where you have unusual access. Leave blank to scan everything.</div>${chips(IND,S.a.inds,'inds',COL)}`],
+ ['Means',()=>`<div class="q">What can you put in before the first sale?</div><div class="qh">Start small. The best monopolies begin with a market you can dominate on a small budget.</div><div class="opt">${BUD.map((b,i)=>`<button data-t="budget" data-v="${i+1}" aria-pressed="${S.a.budget===i+1}">${b}</button>`).join('')}</div><label class="f">Who would you rather sell to?</label>${chips(SEG,S.a.segs,'segs')}`],
+ ['Conviction',()=>`<div class="q">How contrarian are you willing to be?</div><div class="qh">Changes how Lacuna weighs empty markets against proven demand.</div><div class="opt">${Object.entries(RISK).map(([k,v])=>`<button data-t="risk" data-v="${k}" aria-pressed="${S.a.risk===k}">${v[0]}<span>${v[1]}</span></button>`).join('')}</div>`],
+ ['Secret',()=>`<div class="q">What important truth do very few people agree with you on?</div><div class="qh">Your secret. Deep scan uses it to look for niches beyond the built-in map.</div><textarea id="secret" aria-label="Your secret">${esc(S.a.secret)}</textarea>`]
+],
+b:[
+ ['Business',()=>`<div class="q">What do you sell, and to whom?</div><label class="f" for="bname">Name</label><input type="text" id="bname" value="${esc(S.b.name)}"><label class="f" for="bdesc">Description</label><textarea id="bdesc">${esc(S.b.desc)}</textarea><label class="f" for="bind">Industry</label><select id="bind">${Object.entries(IND).map(([k,v])=>`<option value="${k}"${S.b.ind===k?' selected':''}>${esc(v)}</option>`).join('')}</select><label class="f" for="bseg">Main customer</label><select id="bseg">${Object.entries(SEG).map(([k,v])=>`<option value="${k}"${S.b.seg===k?' selected':''}>${esc(v)}</option>`).join('')}</select>`],
+ ['Position',()=>`<div class="q">Where do you sit today?</div><div class="qh">If you look like everyone else, you're competing. Be honest.</div><label class="f" for="bprice">Price compared with alternatives</label><input type="range" id="bprice" min="0" max="100" value="${S.b.price}"><div class="rangel"><span>Budget</span><span>Premium</span></div><label class="f" for="bfocus">Who you serve</label><input type="range" id="bfocus" min="0" max="100" value="${S.b.focus}"><div class="rangel"><span>Everyone</span><span>One specific niche</span></div>`],
+ ['Rivals',()=>`<div class="q">Who do customers compare you with?</div><div class="qh">Place each on price and focus. Up to 8.</div><div class="comphead cap mute" style="font-size:11px"><span>Name</span><span>Price</span><span>Focus</span><span></span></div>${S.b.comps.map((c,i)=>`<div class="comp"><input type="text" aria-label="Competitor name" data-c="${i}" data-k="n" value="${esc(c.n)}"><input type="range" aria-label="Price" min="0" max="100" data-c="${i}" data-k="p" value="${c.p}"><input type="range" aria-label="Focus" min="0" max="100" data-c="${i}" data-k="f" value="${c.f}"><button class="x" data-del="${i}" aria-label="Remove">×</button></div>`).join('')}<button class="btn ghost" id="addc" ${S.b.comps.length>=8?'disabled':''}>Add rival</button>`],
+ ['Complaints',()=>`<div class="q">What do customers complain about in this market?</div><div class="qh">Every complaint everyone shares is a market no one has bothered to own.</div>${chips(Object.fromEntries(Object.entries(PAINS).map(([k,v])=>[k,v[0]])),S.b.pains,'pains')}`],
+ ['Seven',()=>`<div class="q">The seven questions every business must answer</div><div class="qh">No, partly or yes. Weak answers show where competition will catch you.</div><div class="sq">${SEVEN.map(([k,t,q])=>`<div class="r"><div><b>${t}</b><span>${q}</span></div><div class="tri">${['No','Partly','Yes'].map((l,i)=>`<button data-sev="${k}" data-v="${i}" aria-pressed="${S.b.seven[k]===i}">${l}</button>`).join('')}</div></div>`).join('')}</div>`]
+]};
+function renderForm(){
+  const st=STEPS[S.path];S.step=clamp(S.step,0,st.length-1);
+  $('steps').innerHTML=st.map((s,i)=>`<button class="${i===S.step?'on':i<S.step?'done':''}" data-step="${i}">${s[0]}</button>`).join('');
+  $('stepbody').innerHTML=st[S.step][1]();
+  $('stepn').textContent=`${S.step+1} / ${st.length}`;
+  $('back').disabled=S.step===0;
+  $('next').textContent=S.step===st.length-1?'See results':'Next';
+}
+$('form').addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.step!=null){S.step=+t.dataset.step;renderForm();save();return}
+  if(t.id==='back'){S.step--;renderForm();save();return}
+  if(t.id==='next'){if(S.step<STEPS[S.path].length-1){S.step++;renderForm();save()}else $('results').scrollIntoView({behavior:'smooth'});return}
+  if(t.id==='addc'){S.b.comps.push({n:'New rival',p:50,f:50});renderForm();update();return}
+  if(t.dataset.del!=null){S.b.comps.splice(+t.dataset.del,1);renderForm();update();return}
+  if(t.dataset.sev){S.b.seven[t.dataset.sev]=+t.dataset.v;t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t));S.sample=false;update();return}
+  const k=t.dataset.t,v=t.dataset.v;if(!k)return;
+  const obj=S.path==='a'?S.a:S.b;
+  if(Array.isArray(obj[k])){obj[k]=obj[k].includes(v)?obj[k].filter(x=>x!==v):obj[k].concat(v);t.setAttribute('aria-pressed',obj[k].includes(v))}
+  else{obj[k]=k==='budget'?+v:v;t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t))}
+  S.sample=false;update();
+});
+$('form').addEventListener('input',e=>{
+  const t=e.target,b=S.b;
+  if(t.dataset.c!=null){const c=b.comps[+t.dataset.c];c[t.dataset.k]=t.dataset.k==='n'?t.value:+t.value}
+  else if(t.id==='secret')S.a.secret=t.value;
+  else if(t.id==='bname')b.name=t.value;else if(t.id==='bdesc')b.desc=t.value;
+  else if(t.id==='bind')b.ind=t.value;else if(t.id==='bseg')b.seg=t.value;
+  else if(t.id==='bprice')b.price=+t.value;else if(t.id==='bfocus')b.focus=+t.value;
+  S.sample=false;update();
+});
+function setPath(p){S.path=p;S.step=0;S.cell=null;$('pa').setAttribute('aria-pressed',p==='a');$('pb').setAttribute('aria-pressed',p==='b');renderForm();update()}
+$('pa').onclick=()=>setPath('a');$('pb').onclick=()=>setPath('b');
+$('navstart').onclick=e=>{e.preventDefault();const p=S.path;S=structuredClone(DEF);S.sample=false;S.a={skills:[],inds:[],budget:2,segs:[],risk:'bal',secret:''};S.b={name:'',desc:'',ind:'b2b',seg:'smb',price:50,focus:50,comps:[{n:'',p:50,f:50}],pains:[],seven:{eng:1,time:1,mono:1,ppl:1,dist:1,dur:1,sec:1}};setPath(p);scrollTo(0,0);toast('Answers cleared')};
+
+/* map helpers */
+const NS='http://www.w3.org/2000/svg';
+function size(svg){const r=svg.getBoundingClientRect();const w=Math.max(280,r.width|0),h=Math.max(300,r.height|0);svg.setAttribute('viewBox',`0 0 ${w} ${h}`);return [w,h]}
+function rng(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
+function stars(){return '<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.6" height="7" fill="#fff"/></pattern></defs>'}
+function boxLabels(items,w,h){
+  const used=[];let out='';
+  for(const it of items){
+    const fs=it.big?15:13,tw=it.t.length*fs*.62+(it.box?16:4),th=it.box?fs+12:fs+4;
+    let x=it.x+it.r+8,y=it.y-th/2;
+    if(x+tw>w-4)x=it.x-it.r-8-tw;
+    x=clamp(x,4,w-tw-4);
+    for(let k=0;k<10;k++){if(!used.some(u=>x<u[2]&&x+tw>u[0]&&y<u[3]&&y+th>u[1]))break;y+=(k%2?-1:1)*(k+1)*(th*.8)}
+    y=clamp(y,4,h-th-4);used.push([x,y,x+tw,y+th]);
+    if(it.box)out+=`<rect x="${x}" y="${y}" width="${tw}" height="${th}" fill="${it.stroke&&it.stroke!=='#fff'?it.stroke:'#fff'}" stroke="#fff" stroke-width="2"/><text x="${x+8}" y="${y+th/2+fs*.36}" font-size="${fs}" font-weight="700" fill="#000">${esc(it.t)}</text>`;
+    else out+=`<text x="${x}" y="${y+th/2+fs*.36}" font-size="${fs}" fill="${it.fill||'#fff'}" font-weight="600" paint-order="stroke" stroke="#000" stroke-width="4">${esc(it.t)}</text>`;
+  }
+  return out;
+}
+function hull(pts,pad){
+  if(!pts.length)return '';
+  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+  const x0=Math.min(...xs)-pad,x1=Math.max(...xs)+pad,y0=Math.min(...ys)-pad,y1=Math.max(...ys)+pad;
+  return `M${x0},${y0}H${x1}V${y1}H${x0}Z`;
+}
+let lastTop='';
+function drawA(){
+  const svg=$('map'),[w,h]=size(svg),L=36,R=12,T=12,B=34;
+  const sx=v=>L+clamp(v,0,90)/90*(w-L-R),sy=v=>T+(1-(clamp(v,40,90)-40)/50)*(h-T-B);
+  const r=ranked(),rank=new Map(r.map((x,i)=>[x.n.id,i]));
+  if(!S.sel||!r.find(x=>x.n.id===S.sel))S.sel=r[0].n.id;
+  const mf=S.mf||'top';
+  const vis=x=>mf==='all'||(mf==='mine'?(!S.a.inds.length||S.a.inds.includes(x.n.ind)):rank.get(x.n.id)<10)||x.n.id===S.sel;
+  let g=stars();
+  const X0=sx(50),Y0=sy(60);
+  g+=`<rect x="${L}" y="${T}" width="${X0-L}" height="${Y0-T}" fill="url(#hatch)" opacity=".22"/>`;
+  g+=`<rect x="${X0}" y="${T}" width="${w-R-X0}" height="${Y0-T}" fill="#ff2d00" opacity=".16"/>`;
+  g+=`<rect x="${L}" y="${T}" width="${w-R-L}" height="${h-T-B}" fill="none" stroke="#fff" stroke-width="2"/>`;
+  g+=`<line x1="${X0}" x2="${X0}" y1="${T}" y2="${h-B}" stroke="#fff" stroke-width="2"/><line x1="${L}" x2="${w-R}" y1="${Y0}" y2="${Y0}" stroke="#fff" stroke-width="2"/>`;
+  g+=`<rect x="${X0}" y="${T}" width="${w-R-X0}" height="${Y0-T}" fill="none" stroke="#ff2d00" stroke-width="4"/>`;
+  const ql=(x,y,t,anchor,fill)=>`<text x="${x}" y="${y}" font-size="12" font-weight="700" fill="${fill}" text-anchor="${anchor}" letter-spacing="1">${t}</text>`;
+  g+=ql(L+8,T+18,'COMPETITION','start','#fff')+ql(w-R-8,T+18,'MONOPOLY GROUND','end','#ff2d00')+ql(w-R-8,h-B-8,'QUIET CORNERS','end','#888')+ql(L+8,h-B-8,'DEAD ZONE','start','#888');
+  for(const v of [0,25,50,75])g+=`<text x="${sx(v)}" y="${h-B+14}" font-size="10" fill="#888" text-anchor="middle">${v}</text>`;
+  for(const v of [50,60,70,80])g+=`<text x="${L-6}" y="${sy(v)+3}" font-size="10" fill="#888" text-anchor="end">${v}</text>`;
+  g+=`<text x="${(L+w-R)/2}" y="${h-4}" font-size="11" fill="#fff" text-anchor="middle" letter-spacing="1">OPENNESS → (FEWER RIVALS)</text>`;
+  g+=`<text transform="translate(11 ${(T+h-B)/2}) rotate(-90)" font-size="11" fill="#fff" letter-spacing="1" text-anchor="middle">DEMAND →</text>`;
+  // background dots
+  r.forEach(x=>{if(vis(x)&&rank.get(x.n.id)<10)return;const dim=!vis(x);g+=`<circle class="dot" data-id="${x.n.id}" cx="${sx(x.s.open)}" cy="${sy(x.n.demand)}" r="${dim?2.5:4}" fill="${x.n.ai?'#ff2d00':'#fff'}" opacity="${dim?.25:.7}" style="cursor:pointer;animation-delay:${Math.random()*.2}s"/>`});
+  // numbered squares for top 10, de-overlapped
+  const top=r.filter(x=>rank.get(x.n.id)<10&&vis(x)).map(x=>({x,ox:sx(x.s.open),oy:sy(x.n.demand),px:sx(x.s.open),py:sy(x.n.demand)}));
+  const sel=r.find(x=>x.n.id===S.sel);
+  if(sel&&rank.get(S.sel)>=10)top.push({x:sel,ox:sx(sel.s.open),oy:sy(sel.n.demand),px:sx(sel.s.open),py:sy(sel.n.demand)});
+  const SZ=22;
+  for(let it=0;it<40;it++)for(let i=0;i<top.length;i++)for(let j=i+1;j<top.length;j++){const a=top[i],b=top[j],dx=b.px-a.px,dy=b.py-a.py;if(Math.abs(dx)<SZ+4&&Math.abs(dy)<SZ+4){const push=(SZ+4-Math.abs(dy))/2+.5,s2=dy>=0?1:-1;a.py-=push*s2;b.py+=push*s2;const pushx=1.2*(dx>=0?1:-1);a.px-=pushx;b.px+=pushx}}
+  top.forEach(t=>{t.px=clamp(t.px,L+SZ/2+2,w-R-SZ/2-2);t.py=clamp(t.py,T+SZ/2+22,h-B-SZ/2-2)});
+  top.sort((a,b)=>(a.x.n.id===S.sel)-(b.x.n.id===S.sel));
+  top.forEach((t,k)=>{const n=t.x.n,i=rank.get(n.id),isSel=n.id===S.sel;
+    if(Math.hypot(t.px-t.ox,t.py-t.oy)>4)g+=`<line x1="${t.ox}" y1="${t.oy}" x2="${t.px}" y2="${t.py}" stroke="#fff" stroke-width="1"/><circle cx="${t.ox}" cy="${t.oy}" r="2.5" fill="#fff"/>`;
+    g+=`<g class="sq" data-id="${n.id}" style="animation-delay:${k*.035}s"><rect x="${t.px-SZ/2}" y="${t.py-SZ/2}" width="${SZ}" height="${SZ}" fill="${isSel?'#ff2d00':'#000'}" stroke="#fff" stroke-width="2"/><text x="${t.px}" y="${t.py+4.5}" font-size="12" font-weight="700" fill="${isSel?'#000':'#fff'}" text-anchor="middle">${i+1}</text></g>`;
+    if(isSel)g+=`<rect class="selring" x="${t.px-SZ/2-4}" y="${t.py-SZ/2-4}" width="${SZ+8}" height="${SZ+8}" fill="none" stroke="#ff2d00" stroke-width="2" pointer-events="none"/>`;
+  });
+  const key=r.slice(0,10).map(x=>x.n.id).join()+mf;
+  svg.classList.toggle('anim',key!==lastTop);lastTop=key;
+  svg.innerHTML=g;
+  const fitOpen=r.filter(x=>x.s.open>=55&&x.s.fit>=55).length,crowdN=r.filter(x=>x.s.open<35).length;
+  $('rhead').innerHTML=`${allNiches().length} niches mapped · ${crowdN} crowded · ${fitOpen} fit you<br>Numbers match the ranked list. Hover or tap a square.<br><span class="sub">Competition is for losers</span>`;
+  const by={};for(const {n,s} of r){(by[n.ind]=by[n.ind]||[]).push(s.open)}
+  const rows=Object.entries(by).map(([k,v])=>[k,v.length,Math.round(v.reduce((a,b)=>a+b,0)/v.length)]).sort((a,b)=>b[2]-a[2]).slice(0,4);
+  $('legend').innerHTML=`<span class="cap mute">Most open markets</span><span class="cap mute">Niches</span><span class="cap mute">Open</span>`+rows.map(([k,c,o])=>`<span>${esc(IND[k])}</span><em>${c}</em><em>${o}</em>`).join('');
+}
+function drawHist(vals){
+  const svg=$('hist'),[w,h]=size(svg),bins=Array(18).fill(0);
+  vals.forEach(v=>bins[clamp(Math.floor(v/100*18),0,17)]++);const m=Math.max(...bins,1),bw=w/18;
+  svg.innerHTML=bins.map((b,i)=>`<rect x="${i*bw+1}" y="${h-12-(b/m)*(h-14)}" width="${bw-2}" height="${(b/m)*(h-14)}" fill="${i>=10?'#ff2d00':i<6?'#fff':'#8a9bb8'}" opacity=".8"/>`).join('')+`<line x1="0" x2="${w}" y1="${h-11}" y2="${h-11}" stroke="#444"/><text x="0" y="${h}" font-size="10" fill="#fff">crowded</text><text x="${w}" y="${h}" font-size="10" fill="#fff" text-anchor="end">open</text>`;
+}
+
+function gapsB(){
+  const pts=S.b.comps.map(c=>[c.p,c.f]).concat((S.aib?.competitors||[]).map(c=>[+c.price||50,+c.focus||50]));
+  if(!pts.length)return [];
+  const cand=[];
+  for(let x=10;x<=90;x+=2)for(let y=10;y<=90;y+=2){let d=1e9;for(const p of pts)d=Math.min(d,Math.hypot(x-p[0],y-p[1]));cand.push([x,y,d])}
+  cand.sort((a,b)=>b[2]-a[2]);const out=[];
+  for(const c of cand){if(out.every(o=>Math.hypot(o[0]-c[0],o[1]-c[1])>28))out.push(c);if(out.length===3)break}
+  const pw=p=>p<34?'Budget':p<67?'Mid-price':'Premium',fw=f=>f<34?'all-rounder':f<67?'focused player':'specialist';
+  return out.map(c=>({x:c[0],y:c[1],d:c[2],title:`${pw(c[0])} ${fw(c[1])}`}));
+}
+function drawB(){
+  const svg=$('map'),[w,h]=size(svg),P=30;
+  const sx=v=>P+v/100*(w-P*2),sy=v=>P+(1-v/100)*(h-P*2);
+  let g=stars(w,h,220,11);
+  const cp=S.b.comps.map(c=>[sx(c.p),sy(c.f)]).concat((S.aib?.competitors||[]).map(c=>[sx(clamp(+c.price||50,0,100)),sy(clamp(+c.focus||50,0,100))]));
+  if(cp.length)g+=`<path d="${hull(cp,24)}" fill="url(#hatch)" fill-opacity=".25" stroke="#fff" stroke-width="3"/>`;
+  const labels=[];
+  if(cp.length){const top=cp.reduce((a,p)=>p[1]<a[1]?p:a,cp[0]);labels.push({x:top[0]-50,y:top[1]-50,r:0,t:'Competition',box:1,stroke:'#fff',big:1})}
+  const gs=gapsB();
+  gs.forEach((p,i)=>{const x=sx(p.x),y=sy(p.y),r=clamp(p.d*Math.min(w,h)/100*.45,14,48);
+    g+=`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#ff2d00" stroke-width="${i?1:1.6}" stroke-opacity="${i?.6:1}"/><circle cx="${x}" cy="${y}" r="3" fill="#ff2d00"/>`;
+    labels.push({x,y,r:6,t:p.title,box:i===0,stroke:'#ff2d00',fill:i?'#ff2d00':'#000'})});
+  (S.aib?.gaps||[]).forEach(p=>{const x=sx(clamp(+p.price||50,0,100)),y=sy(clamp(+p.focus||50,0,100));g+=`<circle cx="${x}" cy="${y}" r="12" fill="none" stroke="#ff2d00" stroke-dasharray="3 3"/>`;labels.push({x,y,r:12,t:String(p.title||'').slice(0,34),fill:'#ff2d00'})});
+  S.b.comps.forEach(c=>{const x=sx(c.p),y=sy(c.f);g+=`<circle cx="${x}" cy="${y}" r="6" fill="#fff"/>`;if(c.n.trim())labels.push({x,y,r:5,t:c.n})});
+  (S.aib?.competitors||[]).forEach(c=>{const x=sx(clamp(+c.price||50,0,100)),y=sy(clamp(+c.focus||50,0,100));g+=`<circle cx="${x}" cy="${y}" r="6" fill="#000" stroke="#fff" stroke-width="2"/>`;labels.push({x,y,r:5,t:String(c.name||'').slice(0,28),fill:'#aaa'})});
+  const yx=sx(S.b.price),yy=sy(S.b.focus);
+  g+=`<circle cx="${yx}" cy="${yy}" r="9" fill="none" stroke="#ff2d00" stroke-width="2"/><circle cx="${yx}" cy="${yy}" r="3.5" fill="#ff2d00"/>`;
+  labels.unshift({x:yx,y:yy,r:10,t:(S.b.name||'You'),box:1,stroke:'#ff2d00'});
+  g+=`<text x="${P}" y="${h-8}" font-size="12" fill="#fff" letter-spacing="1.5">← BUDGET</text><text x="${w-P}" y="${h-8}" font-size="12" fill="#fff" text-anchor="end" letter-spacing="1.5">PREMIUM →</text>`;
+  g+=`<text transform="translate(14 ${P}) rotate(-90)" font-size="12" fill="#fff" letter-spacing="1.5" text-anchor="end">ONE NICHE ↑</text>`;
+  g+=boxLabels(labels,w,h);
+  svg.innerHTML=g;
+  const close=S.b.comps.filter(c=>Math.hypot(c.p-S.b.price,c.f-S.b.focus)<20).length;
+  $('rhead').innerHTML=`${S.b.comps.length+(S.aib?.competitors?.length||0)} rivals placed · ${close} close to you<br>${close>1?'You are competing':close?'One rival close by':'You are in open ground'}<br><span class="sub">Competition is for losers</span>`;
+  const dists=S.b.comps.map(c=>({c,d:Math.round(Math.hypot(c.p-S.b.price,c.f-S.b.focus))})).sort((a,b)=>a.d-b.d).slice(0,5);
+  $('legend').innerHTML=`<span class="cap mute">Nearest rivals</span><span class="cap mute">Price</span><span class="cap mute">Distance</span>`+dists.map(x=>`<span><i style="background:${x.d<20?'#fff':'#000'}"></i>${esc(x.c.n||'Unnamed')}</span><em>${x.c.p}</em><em>${x.d}</em>`).join('');
+  drawHist(S.b.comps.map(c=>100-Math.min(100,Math.hypot(c.p-S.b.price,c.f-S.b.focus)*1.4)));
+}
+function drawMini(){
+  const svg=$('mini');if(getComputedStyle(svg).display==='none')return;const[w,h]=size(svg),r=rng(3),pts=[];
+  for(let i=0;i<46;i++){const a=r()*Math.PI*2,d=Math.sqrt(r());pts.push([w/2+Math.cos(a)*d*w*.42,h/2+Math.sin(a)*d*h*.4])}
+  const cols=Object.values(COL);let g='';
+  pts.forEach((p,i)=>{pts.map((q,j)=>[j,Math.hypot(p[0]-q[0],p[1]-q[1])]).filter(x=>x[0]>i).sort((a,b)=>a[1]-b[1]).slice(0,2).forEach(([j])=>g+=`<line x1="${p[0]}" y1="${p[1]}" x2="${pts[j][0]}" y2="${pts[j][1]}" stroke="#555" stroke-width=".7"/>`)});
+  pts.forEach((p,i)=>g+=`<circle cx="${p[0]}" cy="${p[1]}" r="${2+r()*2.5}" fill="${cols[i%cols.length]}"/>`);
+  g+=`<circle cx="${pts[5][0]}" cy="${pts[5][1]}" r="7" fill="none" stroke="#000" stroke-width="1.3"/>`;
+  svg.innerHTML=g;
+}
+
+/* results */
+function renderA(){
+  let r=ranked();if(S.cell)r=r.filter(x=>x.n.ind===S.cell[0]&&x.n.seg===S.cell[1]);
+  $('restitle').textContent=S.cell?`${IND[S.cell[0]]} · ${SEG[S.cell[1]]}`:'Monopoly candidates, ranked';
+  $('rescount').textContent=S.cell?'':'Score';
+  $('ressub').innerHTML=S.cell?`Filtered from the market grid. <a href="#results" id="clearcell">Show all</a>`:'Open, specific markets you could dominate, weighed against your skills and means.';
+  const top=r.slice(0,10);
+  if(!S.sel||!allNiches().some(n=>n.id===S.sel))S.sel=top[0]?.n.id;
+  {const k=top.map(x=>x.n.id).join();$('list').classList.toggle('anim',k!==renderA._k);renderA._k=k;}
+  $('list').innerHTML=top.map(x=>`<div class="rw"><button class="row" data-id="${x.n.id}" aria-current="${x.n.id===S.sel}"><i class="d" style="background:${colOf(x.n)}"></i><span><b>${esc(x.n.name)}${x.n.ai?'<span class="tag">Scan</span>':''}</b><span class="s">${esc(IND[x.n.ind]||x.n.ind)} · ${esc(SEG[x.n.seg]||'')} · ${esc(x.n.moat)}</span></span><span class="meter"><span class="track"><i style="width:${x.s.total}%"></i></span><em>${x.s.total}</em></span></button><button class="inv" data-inv="${x.n.id}" aria-label="Investigate ${esc(x.n.name)}">Investigate →</button></div>`).join('')||'<p class="mute">No niches mapped here yet. Unmapped can mean undiscovered.</p>';
+  const cur=allNiches().find(n=>n.id===S.sel)||top[0]?.n;
+  if(cur){const s=score(cur),saved=S.short.includes(cur.id),ck=checks(cur,s);
+  $('detail').innerHTML=`<div class="top"><div><div class="cap mute" style="font-size:12px;display:flex;align-items:center;gap:8px"><i style="width:8px;height:8px;border-radius:50%;background:${colOf(cur)}"></i>${esc(IND[cur.ind]||cur.ind)} · ${esc(SEG[cur.seg]||'')}</div><h3 style="margin-top:8px">${esc(cur.name)}</h3><div class="k">Likely moat: ${esc(cur.moat)} · needs ${esc(BUD[(cur.cap||2)-1]).toLowerCase()}</div></div><div class="big">${s.mono}<small>Monopoly</small></div></div>
+  <div class="meters">${[['Openness',s.open],['Demand',cur.demand],['Your fit',s.fit]].map(m=>`<div><span class="cap mute" style="font-size:11px">${m[0]}</span><b>${m[1]}</b><div class="track"><i style="width:${m[1]}%"></i></div></div>`).join('')}</div>
+  ${verdictHTML(cur,s)}<div class="checks">${ck.map(([t,y])=>`<span class="${y?'y':'n'}"><i></i>${t}</span>`).join('')}</div>
+  <dl><div><dt>The secret</dt><dd>${esc(cur.gap)}</dd></div><div><dt>Who competes now</dt><dd>${esc(cur.inc)}</dd></div><div><dt>Small market to own first</dt><dd>${esc(cur.move)}</dd></div></dl>
+  <div class="acts"><button class="btn" id="dive" style="background:var(--sig);color:#000">Grow &amp; investigate →</button><button class="btn ghost" id="saveit">${saved?'Saved':'Save to shortlist'}</button><button class="btn ghost" id="copyit">Copy summary</button></div>`;}
+  const sh=S.short.map(id=>allNiches().find(n=>n.id===id)).filter(Boolean);
+  $('short').innerHTML=sh.length?`<span class="cap mute" style="font-size:12px">Shortlist</span>${sh.map(n=>`<button class="chip" aria-pressed="true" style="--c:${colOf(n)}" data-id="${n.id}">${esc(n.name)}</button>`).join('')}`:'';
+}
+function sig(v){return v>=65?'High':v>=50?'Medium':'Low'}
+function verdictOf(o,d){const v=o*.6+d*.4;return v>=66?['Pursue','']:v>=52?['Narrow further','w']:['Weak','w']}
+function verdictHTML(n,s){const [v,c]=verdictOf(s.open,n.demand);const rs=[];
+  rs.push(s.open>=55?`Openness ${s.open} (${sig(s.open).toLowerCase()}): few direct rivals today.`:`Openness ${s.open} (${sig(s.open).toLowerCase()}): crowded, so you'd be competing.`);
+  rs.push(n.demand>=60?`Demand ${n.demand}: people already pay for workarounds.`:`Demand ${n.demand}: unproven, so validate before building.`);
+  rs.push(s.fit>=70?`Fit ${s.fit}: matches your skills, budget and interests.`:`Fit ${s.fit}: you'd need help with ${n.skills.filter(k=>!S.a.skills.includes(k)).map(k=>SK[k].toLowerCase()).join(', ')||'distribution'}.`);
+  return `<div class="verdbig"><span class="cap">Verdict</span><b class="${c}">${v}</b></div><div class="reasons">${rs.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`}
+function renderNod(){const open=NICHES.filter(n=>n.crowd<40&&n.demand>=58);const d=new Date(),day=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);const n=open[day%open.length];
+  $('nod').innerHTML=`<div><b>Niche of the day</b><div style="font-weight:700;margin-top:4px">${esc(n.name)}</div><div class="small mute">${esc(n.gap)}</div></div><button class="inv" data-inv="${n.id}">Grow it →</button>`}
+function renderB(){
+  $('restitle').textContent=`Ways out of competition for ${S.b.name||'your business'}`;$('rescount').textContent='';
+  $('ressub').textContent='Empty ground between your rivals, markets your customers\' complaints point to, and adjacent niches you could own.';
+  const seg=SEG[S.b.seg].toLowerCase(),cards=[];
+  gapsB().forEach((p,i)=>{const nr=S.b.comps.map(c=>({c,d:Math.hypot(c.p-p.x,c.f-p.y)})).sort((a,b)=>a.d-b.d)[0];
+    cards.push({c:'#ff2d00',k:i===0?'Widest open ground':'Open ground',t:p.title,body:`A ${p.title.toLowerCase()} for ${seg}. The nearest rival${nr?`, ${nr.c.n||'unnamed'},`:''} sits ${Math.round(nr?nr.d:0)} points away.`,foot:p.x>S.b.price+15?'Move upmarket: add service and proof, sell on value, not price.':p.x<S.b.price-15?'Go leaner: cut to one job and own the buyers the leaders overcharge.':p.y>S.b.focus+15?'Narrow down: dominate one sub-segment before anyone notices it.':'Broaden your appeal while keeping your price.'})});
+  (S.aib?.gaps||[]).forEach(g=>cards.push({c:'#ff2d00',k:'Deep scan',t:String(g.title||''),body:String(g.why||''),foot:g.firstMove?'First move: '+g.firstMove:''}));
+  S.b.pains.forEach(k=>{const p=PAINS[k];cards.push({c:'#ffd84a',k:`Customers say "${p[0].toLowerCase()}"`,t:p[1],body:p[2],foot:''})});
+  NICHES.filter(n=>n.ind===S.b.ind).sort((a,b)=>(a.crowd-a.demand*.5)-(b.crowd-b.demand*.5)).slice(0,3).forEach(n=>cards.push({c:COL[n.ind],k:'Adjacent niche',t:n.name,body:n.gap,foot:'Small market to own first: '+n.move}));
+  $('gaps').innerHTML=cards.map(c=>`<div class="gap"><i class="d" style="background:${c.c}"></i><div><span class="k cap">${esc(c.k)}</span><h3>${esc(c.t)}</h3><p>${esc(c.body)}</p>${c.foot?`<p class="small mute">${esc(c.foot)}</p>`:''}</div></div>`).join('')||'<p class="mute">Add a rival to see open ground.</p>';
+  const sv=S.b.seven,tot=Object.values(sv).reduce((a,b)=>a+b,0);
+  $('sevtotal').textContent=`${tot} of 14`;
+  $('sevbars').innerHTML=SEVEN.map(([k,t])=>`<div class="b"><span>${t}</span><span class="t"><i style="width:${sv[k]/2*100}%;background:${sv[k]===2?'#fff':sv[k]===1?'#888':'#ff2d00'}"></i></span><em>${['No','Partly','Yes'][sv[k]]}</em></div>`).join('');
+  const weak=SEVEN.filter(([k])=>sv[k]===0).map(x=>x[1].toLowerCase());
+  $('sevnote').textContent=weak.length?`Weakest: ${weak.join(', ')}. Thiel's test is that a great business can answer all seven well; these are where rivals will catch you. Change them on the Seven step.`:'No outright gaps. Push the partial answers to yes to make the position durable.';
+}
+function renderHeat(){
+  const segs=Object.keys(SEG);let h=`<span></span>${segs.map(s=>`<span class="h">${({c:'Consumers',smb:'Small biz',ent:'Large cos',gov:'Public'})[s]}</span>`).join('')}`;
+  for(const [k,v] of Object.entries(IND)){
+    h+=`<span class="rl"><i style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${COL[k]};margin-right:8px"></i>${v}</span>`;
+    for(const s of segs){const ns=allNiches().filter(n=>n.ind===k&&n.seg===s);
+      if(!ns.length){h+=`<span class="cell none" title="Not mapped yet"></span>`;continue}
+      const o=Math.round(ns.reduce((a,n)=>a+100-n.crowd,0)/ns.length),t=clamp((o-5)/80,0,1);
+      const bg=`color-mix(in srgb,#ff2d00 ${Math.round(t*100)}%,#000)`;
+      h+=`<button class="cell${S.cell&&S.cell.join('|')===k+'|'+s?' sel':''}" style="background:${bg}" data-cell="${k}|${s}" aria-label="${v}, ${SEG[s]}: openness ${o}">${o}</button>`}
+  }
+  $('hgrid').innerHTML=h;
+}
+$('hgrid').addEventListener('click',e=>{const c=e.target.closest('[data-cell]');if(!c)return;S.cell=S.cell&&S.cell.join('|')===c.dataset.cell?null:c.dataset.cell.split('|');if(S.path!=='a')setPath('a');const r=ranked().filter(x=>!S.cell||x.n.ind===S.cell[0]&&x.n.seg===S.cell[1]);if(r[0])S.sel=r[0].n.id;update();$('results').scrollIntoView({behavior:'smooth'})});
+$('results').addEventListener('click',e=>{
+  const t=e.target.closest('button,a');if(!t)return;
+  if(t.id==='clearcell'){e.preventDefault();S.cell=null;update();return}
+  if(t.dataset.id){S.sel=t.dataset.id;update();return}
+  if(t.dataset.inv){S.sel=t.dataset.inv;update();openDos(allNiches().find(n=>n.id===t.dataset.inv));return}
+  if(t.id==='dive'){openDos(allNiches().find(n=>n.id===S.sel));return}
+  if(t.id==='divebiz'){openDos(bizNiche());return}
+  if(t.id==='saveit'){S.short=S.short.includes(S.sel)?S.short.filter(x=>x!==S.sel):S.short.concat(S.sel);update();return}
+  if(t.id==='copyit'){const n=allNiches().find(x=>x.id===S.sel),s=score(n);const txt=`${n.name}\n${IND[n.ind]||''} · ${SEG[n.seg]||''}\nMonopoly ${s.mono} · Openness ${s.open} · Demand ${n.demand} · Fit ${s.fit}\nLikely moat: ${n.moat}\nThe secret: ${n.gap}\nWho competes now: ${n.inc}\nSmall market to own first: ${n.move}`;
+    navigator.clipboard?.writeText(txt).then(()=>toast('Summary copied'),()=>toast('Copy was blocked here'))}
+});
+$('selinv').onclick=()=>openDos(S.path==='a'?allNiches().find(n=>n.id===S.sel):bizNiche());
+$('map').addEventListener('click',e=>{const c=e.target.closest('[data-id]');if(!c||S.path!=='a')return;S.sel=c.dataset.id;update()});
+$('map').addEventListener('pointermove',e=>{const c=e.target.closest('[data-id]'),tip=$('tip');if(!c||S.path!=='a'){tip.classList.remove('on');return}const n=allNiches().find(x=>x.id===c.dataset.id);if(!n){tip.classList.remove('on');return}const s=score(n),i=ranked().findIndex(x=>x.n.id===n.id);tip.innerHTML=`#${i+1} ${esc(n.name)}<span>Score ${s.total} · open ${s.open} · demand ${n.demand} · fit ${s.fit}</span>`;const box=$('map').getBoundingClientRect();let x=e.clientX-box.left+14,y=e.clientY-box.top+14;if(x>box.width-250)x-=270;tip.style.left=x+'px';tip.style.top=y+'px';tip.classList.add('on')});
+$('map').addEventListener('pointerleave',()=>$('tip').classList.remove('on'));
+$('map').addEventListener('keydown',e=>{if(S.path!=='a'||!['ArrowDown','ArrowUp','ArrowRight','ArrowLeft','Enter'].includes(e.key))return;e.preventDefault();const r=ranked();let i=r.findIndex(x=>x.n.id===S.sel);if(e.key==='Enter'){openDos(r[i].n);return}i=clamp(i+((e.key==='ArrowDown'||e.key==='ArrowRight')?1:-1),0,r.length-1);S.sel=r[i].n.id;update()});
+$('maptools').addEventListener('click',e=>{const b=e.target.closest('[data-mf]');if(!b)return;S.mf=b.dataset.mf;$('maptools').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));update()});
+
+function draw(){S.path==='a'?drawA():drawB()}
+function update(){
+  const a=S.path==='a';
+  $('resA').hidden=!a;$('resB').hidden=a;$('market').hidden=!a;$('navheat').hidden=!a;$('seven').hidden=a;$('navseven').hidden=a;
+  $('sampleNote').hidden=!S.sample;$('maptools').hidden=!a;$('maptools').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.mf===(S.mf||'top')));
+  $('srchtxt').textContent=a?'Monopoly finder':'Competition escape';
+  if(a){renderNod();renderA();renderHeat()}else renderB();
+  draw();renderCircuits();
+  {const cur=allNiches().find(n=>n.id===S.sel);$('selname').textContent=a?(cur?'Selected: '+cur.name:''):'Your market: '+(S.b.name||'your business');}
+  $('deeptext').textContent=a?'Deep scan asks Claude to research live markets and look for niches that fit your secret.':'Deep scan asks Claude to find your real rivals and the open ground between them.';
+  const s=(S.srcs||[]).filter(x=>/^https:\/\//.test(x.url||''));
+  $('srcs').innerHTML=s.length?'Sources: '+s.slice(0,6).map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title||x.url)}</a>`).join(' · '):'';
+  save();
+}
+
+/* deep scan */
+let sample=null,canSearch=false;
+async function initSample(){
+  try{if(!window.claude?.use)return;sample=await window.claude.use('sample');if(!sample)return;
+    try{canSearch=!!(await sample.limits())?.webSearch}catch(e){}
+    $('deep').classList.add('on');$('statustxt').textContent='Deep scan ready';}catch(e){}
+}
+$('deepbtn').onclick=async()=>{
+  if(!sample)return;const btn=$('deepbtn');btn.disabled=true;btn.textContent='Scanning…';$('status').classList.add('on');$('statustxt').textContent='AI scanning now';
+  const indList=Object.keys(IND).join(', ');
+  try{
+    if(S.path==='a'){
+      const a=S.a;
+      const prompt=`You are a startup strategist who follows Peter Thiel's Zero to One: competition is for losers, so look for small, specific markets a new company could monopolize, then expand from. Favour niches with few or no direct competitors and a plausible moat (proprietary technology, network effects, economies of scale or brand).
+Founder: skills ${a.skills.map(k=>SK[k]).join(', ')||'unspecified'}; knows these markets: ${a.inds.map(k=>IND[k]).join(', ')||'any'}; budget ${BUD[a.budget-1]}; prefers selling to ${a.segs.map(k=>SEG[k]).join(', ')||'anyone'}; appetite ${RISK[a.risk][0]}.
+Their secret (a truth few agree with): "${a.secret||'none given'}".
+Do not repeat these: ${NICHES.map(n=>n.name).join('; ')}.
+Suggest 5 specific niches. ${canSearch?'Use web search to check current competition.':''}
+Return only JSON: {"ideas":[{"name":"under 50 chars","industry":"one of: ${indList}","segment":"c|smb|ent|gov","crowd":0-100,"demand":0-100,"size":1-5,"capital":1-4,"moat":"Proprietary technology|Network effects|Economies of scale|Brand","gap":"the secret: why it's open, 1-2 sentences","incumbents":"who competes now","firstMove":"the small market to own first, one concrete step"}],"sources":[{"title":"","url":""}]}`;
+      const res=await sample.json(prompt,{webSearch:canSearch,modelTier:'default'});
+      const ideas=(res?.ideas||[]).slice(0,6).map((x,i)=>({id:'ai'+Date.now()+i,ai:true,name:String(x.name||'Untitled').slice(0,60),ind:IND[x.industry]?x.industry:'b2b',seg:SEG[x.segment]?x.segment:'c',crowd:clamp(+x.crowd||50,0,100),demand:clamp(+x.demand||50,0,100),size:clamp(+x.size||3,1,5),cap:clamp(+x.capital||2,1,4),skills:a.skills.slice(0,2),moat:['Proprietary technology','Network effects','Economies of scale','Brand'].includes(x.moat)?x.moat:'Brand',gap:String(x.gap||''),inc:String(x.incumbents||''),move:String(x.firstMove||'')}));
+      S.ai=S.ai.filter(n=>S.short.includes(n.id)).concat(ideas);S.srcs=res?.sources||[];if(ideas[0])S.sel=ideas[0].id;toast(`${ideas.length} niches added to the map`);
+    }else{
+      const b=S.b;
+      const prompt=`You are a startup strategist who follows Peter Thiel's Zero to One: competition is for losers. Help this founder escape competition by finding positions they could own outright.
+Business "${b.name}": ${b.desc}. Industry ${IND[b.ind]}; main customer ${SEG[b.seg]}; price ${b.price}/100 (0 budget, 100 premium); focus ${b.focus}/100 (0 everyone, 100 one niche).
+Known rivals: ${b.comps.map(c=>`${c.n} (price ${c.p}, focus ${c.f})`).join('; ')}.
+Customer complaints: ${b.pains.map(k=>PAINS[k][0]).join(', ')||'none'}. Self-rated seven questions (0 no, 2 yes): ${SEVEN.map(([k,t])=>t+' '+b.seven[k]).join(', ')}.
+${canSearch?'Use web search to find up to 5 other real competitors and where the market is open.':'From what you know, name up to 5 other likely competitors.'}
+Return only JSON: {"competitors":[{"name":"","price":0-100,"focus":0-100,"note":""}],"gaps":[{"title":"under 34 chars","why":"1-2 sentences","price":0-100,"focus":0-100,"firstMove":""}],"sources":[{"title":"","url":""}]} with 3 gaps.`;
+      const res=await sample.json(prompt,{webSearch:canSearch,modelTier:'default'});
+      S.aib={competitors:(res?.competitors||[]).slice(0,6),gaps:(res?.gaps||[]).slice(0,4)};S.srcs=res?.sources||[];toast('Deep scan added to your map');
+    }
+    update();
+  }catch(e){toast(e?.code==='rate_limited'?'Too many scans, try again shortly':e?.code==='not_granted'?'Deep scan is not available here':'Deep scan failed, try again');if(e?.code==='not_granted')$('deep').classList.remove('on')}
+  btn.disabled=false;btn.textContent='Run deep scan';$('status').classList.remove('on');$('statustxt').textContent=sample?'Deep scan ready':'Built-in data';
+};
+
+
+/* ---------- niche deep dive ---------- */
+const okUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(String(u||''));
+const q=encodeURIComponent;
+let dosNiche=null,dosBusy=false,dosCtl=null,lastFocus=null;
+function bizNiche(){const b=S.b;return {id:'biz',name:b.desc||b.name||'Your market',ind:b.ind,seg:b.seg,crowd:clamp(30+S.b.comps.length*8,0,95),demand:60,size:3,cap:2,skills:[],moat:'Brand',gap:'Your current market, seen from outside the competition.',inc:b.comps.map(c=>c.n).filter(Boolean).join(', ')||'No rivals entered',move:''}}
+function angles(n){const seg=(SEG[n.seg]||'customers').toLowerCase();return [
+ {title:'One city or one community first',why:`Own ${n.name.toLowerCase()} in a single place before anyone notices the category.`,openness:clamp(100-n.crowd+12,0,100),size:1},
+ {title:'Done-for-you premium tier',why:`Many ${seg} want the outcome, not a tool. Sell it as a service and learn the workflow.`,openness:clamp(100-n.crowd+4,0,100),size:2},
+ {title:'Software for the people who serve it',why:'Sell picks and shovels to the operators already in this niche.',openness:clamp(100-n.crowd-12,0,100),size:3},
+ {title:'The most ignored sub-segment',why:'Find the buyers incumbents call too small or too odd, and build only for them.',openness:clamp(100-n.crowd+22,0,100),size:1.6},
+ {title:'Data or community layer',why:'Whoever gathers the people or the data in this niche builds the network-effect moat.',openness:clamp(100-n.crowd,0,100),size:4}]}
+function searchLinks(n){const ind=IND[n.ind]||'';return {
+ videos:[{title:`${n.name}: videos`,channel:'YouTube search',url:`https://www.youtube.com/results?search_query=${q(n.name)}`},{title:`How the ${ind.toLowerCase()} industry works`,channel:'YouTube search',url:`https://www.youtube.com/results?search_query=${q(ind+' industry explained')}`},{title:`Founders building in ${n.name.toLowerCase()}`,channel:'YouTube search',url:`https://www.youtube.com/results?search_query=${q(n.name+' startup founder interview')}`}],
+ reads:[{title:`${n.name} market size and reports`,type:'search',url:`https://www.google.com/search?q=${q(n.name+' market size report')}`},{title:'Interest over time',type:'Google Trends',url:`https://trends.google.com/trends/explore?q=${q(n.name)}`},{title:'Academic research',type:'Google Scholar',url:`https://scholar.google.com/scholar?q=${q(n.name)}`},{title:'Recently funded startups',type:'search',url:`https://www.google.com/search?q=${q(n.name+' startup raises seed')}`}],
+ communities:[{name:'What people complain about on Reddit',url:`https://www.reddit.com/search/?q=${q(n.name)}`},{name:'Discussion on Hacker News',url:`https://hn.algolia.com/?q=${q(n.name)}`},{name:'Podcasts on this industry',url:`https://www.google.com/search?q=${q(ind+' industry podcast')}`}]}}
+const ICO={video:'<svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="4" width="16" height="12"/><path d="M8.5 7.5v5l4.5-2.5z" fill="currentColor"/></svg>',read:'<svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 3h9l3 3v11H4z"/><path d="M7 9h6M7 12h6"/></svg>',people:'<svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="3"/><circle cx="14" cy="8" r="2.4"/><path d="M2 17c0-3 2.4-5 5-5s5 2 5 5M12 16c.3-2 1.6-3.4 3.4-3.4 1.6 0 2.6 1.2 2.6 3.4"/></svg>',co:'<svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="10" cy="10" r="4" fill="currentColor"/></svg>'};
+const item=(ico,t,sub,url,tag)=>okUrl(url)?`<a class="ritem" href="${esc(url)}" target="_blank" rel="noopener">${ico}<span><b>${esc(t)}</b>${sub?`<span>${esc(sub)}</span>`:''}</span><em>${esc(tag||'Open ↗')}</em></a>`:`<div class="ritem">${ico}<span><b>${esc(t)}</b>${sub?`<span>${esc(sub)}</span>`:''}</span><em>${esc(tag||'')}</em></div>`;
+function openDos(n){if(!n)return;dosNiche=n;treeOf(n);lastFocus=document.activeElement;$('dos').hidden=false;document.body.style.overflow='hidden';$('dos').scrollTop=0;renderDos();$('dosBack').focus();
+  if(sample&&!(S.dos||{})[n.id]&&!dosBusy)runDos()}
+function closeDos(){dosCtl?.abort();renderCircuits();$('dos').hidden=true;document.body.style.overflow='';lastFocus?.focus?.()}
+$('dosBack').onclick=closeDos;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dos').hidden)closeDos()});
+function renderDos(){
+  const n=dosNiche,R=(S.dos||{})[n.id],s=n.id==='biz'?null:score(n),L=searchLinks(n);
+  const gaps=R?.gaps?.length?R.gaps:angles(n);
+  const vids=(R?.videos||[]).filter(v=>okUrl(v.url)),reads=(R?.reads||[]).filter(v=>okUrl(v.url)),coms=(R?.communities||[]).filter(v=>okUrl(v.url));
+  let h=`<div class="sec" style="margin-top:0"><div class="cap"><span>Research on the root niche</span></div></div><div class="cap mute" style="font-size:12px">${esc(IND[n.ind]||'')} · ${esc(SEG[n.seg]||'')}</div><h1 id="dosT" style="font-size:clamp(26px,3vw,40px)">${esc(n.name)}</h1>`;
+  if(s)h+=`<div class="dline"><span>Monopoly <b>${s.mono}</b></span><span>Openness <b>${s.open}</b></span><span>Demand <b>${n.demand}</b></span><span>Fit <b>${s.fit}</b></span><span>Moat <b>${esc(n.moat)}</b></span></div>`;
+  h+=`<div class="scanbar">${dosBusy?'<i class="pulse"></i>':''}<p id="dosMsg">${dosBusy?'Scanning the web for gaps, market data, competitors and learning sources. This can take up to a minute.':R?`Scanned ${esc(R.when||'')}. Run again for fresh results.`:sample?'Run a niche scan for real market data, competitors, videos and sources, researched live by Claude.':'Showing Lacuna\'s built-in view and search links. For a live AI scan of this niche, open <a href="https://claude.ai/artifact/Q4W9KXiJgmwnX4qp89PSHb" target="_blank" rel="noopener">Lacuna on Claude</a>.'}</p>${sample?`<button class="btn" id="dosRun" ${dosBusy?'disabled':''}>${R?'Rescan':'Run niche scan'}</button>`:''}</div>`;
+  h+=`<section class="sec"><div class="cap"><span>The opportunity</span></div><p style="font-size:18px">${esc(R?.summary||n.gap)}</p></section>`;
+  if(0)h+=`<section class="sec"><div class="cap"><span>Gaps inside the niche</span><span class="mute">${R?.gaps?.length?'From scan':'Starting angles'}</span></div><div class="gaps">${gaps.map((g,i)=>`<div class="gap"><i class="d" style="background:${i===0?'#ff2d00':'#fff'}"></i><div><h3 style="margin-top:0">${esc(g.title)}</h3><p class="mute">${esc(g.why)}</p></div></div>`).join('')}</div></section>`;
+  const md=R?.marketData?.length?R.marketData:[{label:'Openness',value:s?s.open+' / 100':'n/a',note:'Lacuna estimate'},{label:'Demand',value:n.demand+' / 100',note:'Lacuna estimate'},{label:'Starting capital',value:BUD[(n.cap||2)-1],note:'Lacuna estimate'},{label:'Market size',value:['Tiny','Small','Medium','Large','Very large'][(n.size||3)-1],note:'Relative to other niches mapped'}];
+  h+=`<section class="sec"><div class="cap"><span>Market data</span><span class="mute">${R?.marketData?.length?'From scan, check sources':'Estimates'}</span></div>${md.map(m=>item(ICO.co,`${m.label}: ${m.value}`,m.note||'',m.url,okUrl(m.url)?'Source ↗':'')).join('')}</section>`;
+  const comps=R?.competitors?.length?R.competitors:[{name:n.inc,note:'Lacuna\'s summary of who competes now'}];
+  h+=`<section class="sec"><div class="cap"><span>Who competes now</span></div>${comps.map(c=>item(ICO.co,c.name,c.note,c.url)).join('')}</section>`;
+  h+=`<section class="sec"><div class="cap"><span>Videos</span><span class="mute">${vids.length?'Found by scan':''}</span></div>${vids.concat(L.videos).map(v=>item(ICO.video,v.title,v.channel,v.url,'Watch ↗')).join('')}</section>`;
+  h+=`<section class="sec"><div class="cap"><span>Reports, articles and books</span></div>${reads.concat(L.reads).map(v=>item(ICO.read,v.title,v.type,v.url)).join('')}</section>`;
+  h+=`<section class="sec"><div class="cap"><span>Communities and podcasts</span></div>${coms.concat(L.communities).map(v=>item(ICO.people,v.name,'',v.url)).join('')}</section>`;
+  const steps=R?.nextSteps?.length?R.nextSteps:[n.move||'Pick the smallest group of buyers you could serve completely.','Interview 20 people in that group about how they handle this today, and what they pay.','Sell a manual version of the solution to three of them before you build anything.','Write down the secret you learned that competitors seem to miss.'].filter(Boolean);
+  if(R?.glossary?.length)h+=`<section class="sec"><div class="cap"><span>Words insiders use</span><span class="mute">Learn these first</span></div><div class="gloss">${R.glossary.map(g=>`<div><b>${esc(g.term)}</b>${esc(g.meaning)}</div>`).join('')}</div></section>`;
+  h+=`<section class="sec"><div class="cap"><span>Your next 30 days</span></div><div class="steps30">${steps.slice(0,5).map(x=>`<div><p>${esc(x)}</p></div>`).join('')}</div></section>`;
+  h+=`<p class="note">${R?'Scan results come from Claude with web search and can be wrong or out of date. Open the sources before relying on a number.':'Search links open in a new tab.'}</p>`;
+  $('dosMain').innerHTML=h;
+  $('dosStatus').textContent=dosBusy?'AI scanning now':'';
+  seedFromScan(n,R);renderTree();
+}
+$('dos').addEventListener('click',e=>{if(e.target.id==='dosRun')runDos()});
+async function runDos(){
+  if(!sample||dosBusy)return;const n=dosNiche;dosBusy=true;dosCtl=new AbortController();renderDos();
+  $('status').classList.add('on');$('statustxt').textContent='AI scanning now';
+  const prompt=`You are a startup analyst following Peter Thiel's Zero to One: look for small markets a new company could monopolize.
+Investigate this niche for a founder: "${n.name}" (industry: ${IND[n.ind]}; customers: ${SEG[n.seg]}).
+Context: ${n.gap} Current competitors per our notes: ${n.inc}.${S.path==='a'&&S.a.secret?` The founder's secret: "${S.a.secret}".`:''}${n.id==='biz'?` The founder already runs: ${S.b.name}: ${S.b.desc}.`:''}
+${canSearch?'Use web search. Only include URLs that appeared in your search results; never invent or guess a URL. Leave url empty if you have none.':'You cannot browse: leave every url empty.'}
+Return only JSON:
+{"summary":"2-3 sentences on why this niche is or isn't monopolizable now",
+"marketData":[{"label":"e.g. Market size, Growth rate, Number of providers, Typical price","value":"short figure","note":"year and scope","url":""}] (4-6 items, real figures with sources where possible),
+"gaps":[{"title":"under 40 chars","why":"1-2 sentences","openness":0-100,"size":1-5}] (5 specific gaps inside this niche),
+"competitors":[{"name":"","note":"one line","url":""}] (up to 6),
+"videos":[{"title":"","channel":"","url":"https://www.youtube.com/watch?v=..."}] (up to 6 real videos that teach this industry),
+"reads":[{"title":"","type":"report|article|book|course","url":""}] (up to 6),
+"communities":[{"name":"forum, subreddit, association or podcast","url":""}] (up to 5),
+"nextSteps":["4 concrete steps for the next 30 days, one per week"],
+"glossary":[{"term":"","meaning":"one plain sentence"}] (6 industry terms a newcomer must know)}`;
+  try{
+    const res=await sample.json(prompt,{webSearch:canSearch,modelTier:'default',signal:dosCtl.signal});
+    const d=new Date();S.dos=S.dos||{};
+    const arr=(x,k)=>Array.isArray(x)?x.slice(0,k):[];
+    S.dos[n.id]={when:d.toLocaleDateString(undefined,{month:'short',day:'numeric'}),summary:String(res?.summary||''),marketData:arr(res?.marketData,6).map(m=>({label:String(m.label||''),value:String(m.value||''),note:String(m.note||''),url:String(m.url||'')})),gaps:arr(res?.gaps,6).map(g=>({title:String(g.title||''),why:String(g.why||''),openness:+g.openness||50,size:+g.size||3})),competitors:arr(res?.competitors,6).map(c=>({name:String(c.name||''),note:String(c.note||''),url:String(c.url||'')})),videos:arr(res?.videos,6).map(v=>({title:String(v.title||'Video'),channel:String(v.channel||''),url:String(v.url||'')})),reads:arr(res?.reads,6).map(v=>({title:String(v.title||''),type:String(v.type||''),url:String(v.url||'')})),communities:arr(res?.communities,5).map(v=>({name:String(v.name||''),url:String(v.url||'')})),nextSteps:arr(res?.nextSteps,5).map(String),glossary:arr(res?.glossary,8).map(g=>({term:String(g.term||''),meaning:String(g.meaning||'')})).filter(g=>g.term)};
+    const keys=Object.keys(S.dos);if(keys.length>12)delete S.dos[keys[0]];
+    save();toast('Niche scan complete');
+  }catch(e){if(e?.name!=='AbortError')toast(e?.code==='rate_limited'?'Too many scans, try again shortly':e?.code==='not_granted'?'Scanning is not available here':'Scan failed, try again')}
+  dosBusy=false;$('status').classList.remove('on');$('statustxt').textContent='Deep scan ready';if(!$('dos').hidden&&dosNiche===n)renderDos();
+}
+
+
+/* ---------- circuit tree ---------- */
+const LV=[
+ ['Market','Competition is for losers','Profits go to the company that owns its market. A crowded market, however big, turns every product into a price war. Ask first whether one company could dominate this space.','Who loses out because nobody serves this niche well today?'],
+ ['Who','Start small and monopolize','The best first market is a small group of specific people who are concentrated together and served by few or no competitors. Too big is a worse mistake than too small.','Write down 10 real people or companies in this group, by name.'],
+ ['Where','Distribution is half the product','A great product that can\'t reach buyers is a failure. Pick the one channel, place or community where you can reach these buyers cheaply and repeatedly.','Where do these buyers already gather, online or offline, every week?'],
+ ['How','Build a 10x edge','A small improvement invites competition. Aim to be 10x better on one thing: proprietary tech, network effects, economies of scale or brand. Which one can this branch grow?','What would make this 10x better than the workaround people use now?'],
+ ['Proof','Secrets come from customers','The truths others miss are found in conversations, not spreadsheets. Talk to buyers before you build, and listen for what surprises you.','What 3 questions will you ask the first 5 people you talk to?'],
+ ['Expand','Last mover advantage','Plan how owning this small market lets you expand into the next adjacent one. The goal is to make the last great development in your market, not the first.','Which adjacent market would you take next, once you own this one?']];
+const FB=[
+ [['Overlooked buyers','The buyers incumbents call too small, too odd or too local.'],['The people who serve them','Sell to the operators and pros who already work in this niche.'],['Buyers paying for a workaround','People already spending money or hours to patch this problem.']],
+ [['One city first','Own one place completely before anyone notices the category.'],['One online community','Reach buyers where they already gather and talk every week.'],['One partner channel','Ride a partner that already has these buyers\' trust.']],
+ [['Done-for-you service','Sell the outcome by hand. You learn the workflow before you automate.'],['Single-job tool','Do one job 10x better than the general tools.'],['Paid membership','Recurring access, community and expertise in one place.']],
+ [['First 10 customers','Name them, reach them, sell to them manually.'],['Pre-sell before building','Take deposits or letters of intent before writing code.'],['Pilot with one partner','Run a 30-day pilot with one organization and measure results.']],
+ [['Adjacent buyer group','The next group with almost the same problem.'],['Next geography','Copy the playbook to the next city or country.'],['Upsell layer','Add the product your customers keep asking for.']]];
+let treeBusy=null,newIds=new Set();
+function hashStr(t){let h=7;for(const c of String(t))h=(h*31+c.charCodeAt(0))%2147483647;return h}
+function treeOf(n){S.trees=S.trees||{};let T=S.trees[n.id];if(T&&!T.meta&&n.id.startsWith('b'))T.meta=n;
+  if(!T){const o=n.id==='biz'?45:score(n).open;T=S.trees[n.id]={meta:n.id.startsWith('b')?n:undefined,sel:'r',seq:0,nodes:{r:{id:'r',t:n.name,why:n.gap||'',o,d:n.demand||60,depth:0,kids:[],p:null}}};
+    const ks=Object.keys(S.trees);if(ks.length>10)delete S.trees[ks[0]]}
+  return T}
+function pathTo(T,id){const p=[];let x=T.nodes[id];while(x){p.unshift(x);x=T.nodes[x.p]}return p}
+function addKids(T,id,list){const nd=T.nodes[id];
+  for(const k of nd.kids)removeNode(T,k,true);nd.kids=[];
+  list.slice(0,4).forEach(c=>{const kid='k'+(++T.seq);T.nodes[kid]={id:kid,t:String(c.title||c.t||'Branch').slice(0,40),why:String(c.why||''),o:clamp(Math.round(+c.openness||+c.o||50),0,100),d:clamp(Math.round(+c.demand||+c.d||50),0,100),lesson:String(c.lesson||''),hw:String(c.homework||''),depth:nd.depth+1,kids:[],p:id};nd.kids.push(kid);newIds.add(kid)})}
+function removeNode(T,id,keep){const nd=T.nodes[id];if(!nd)return;nd.kids.forEach(k=>removeNode(T,k));delete T.nodes[id];if(!keep&&nd.p){const p=T.nodes[nd.p];p.kids=p.kids.filter(k=>k!==id)}}
+function seedFromScan(n,R){if(!R?.gaps?.length)return;const T=treeOf(n);if(T.nodes.r.kids.length)return;addKids(T,'r',R.gaps.slice(0,4).map(g=>({title:g.title,why:g.why,openness:g.openness,demand:clamp(T.nodes.r.d-5+(+g.size||3)*3,0,100)})));save()}
+function fallbackKids(T,id){const nd=T.nodes[id],opts=FB[Math.min(nd.depth,FB.length-1)],r=rng(hashStr(nd.t)+nd.depth);
+  return opts.map(([t,w])=>({title:t,why:w,openness:clamp(nd.o+4+Math.round(r()*10),0,98),demand:clamp(nd.d-2-Math.round(r()*8),20,100)}))}
+async function grow(id){
+  const n=dosNiche,T=treeOf(n),nd=T.nodes[id];if(treeBusy)return;if(nd.depth>=6){toast('Deep enough. Go talk to customers.');return}
+  T.sel=id;
+  if(!sample){addKids(T,id,fallbackKids(T,id));save();renderTree();scrollToKids(id);return}
+  treeBusy=id;renderTree();
+  const path=pathTo(T,id).map(x=>x.t);
+  const prompt=`You help a founder narrow a market step by step, following Peter Thiel's Zero to One: find a small market one company could dominate, then expand.
+Path from broad to specific: ${path.join(' > ')}.
+Industry: ${IND[n.ind]||''}. Customers: ${SEG[n.seg]||''}.${S.a.secret?` Founder's secret: "${S.a.secret}".`:''}
+This level is about: ${LV[Math.min(nd.depth+1,5)][0]} (${LV[Math.min(nd.depth+1,5)][1]}).
+Give 3 narrower branches of "${path[path.length-1]}", each more specific and clearly different from the others. Be concrete: real sub-segments, places, situations or models, not generic advice.
+Return only JSON: {"branches":[{"title":"under 34 chars","why":"one sentence on why this is open","openness":0-100,"demand":0-100,"lesson":"one sentence that teaches the founder something true and specific about this industry","homework":"one concrete task to validate this branch this week"}]}`;
+  try{const res=await sample.json(prompt,{modelTier:'default'});const b=Array.isArray(res?.branches)?res.branches:[];addKids(T,id,b.length?b:fallbackKids(T,id));}
+  catch(e){toast(e?.code==='rate_limited'?'Slow down: try again shortly':'AI growth failed, used built-in branches');addKids(T,id,fallbackKids(T,id))}
+  treeBusy=null;save();if(!$('dos').hidden&&dosNiche===n){renderTree();scrollToKids(id)}
+}
+function scrollToKids(id){const T=treeOf(dosNiche),nd=T.nodes[id],sc=$('bscroll');if(!nd)return;const k=T.nodes[nd.kids[0]];sc.scrollTo({left:Math.max(0,(k?k.X:nd.X)-(sc.clientWidth<600?70:sc.clientWidth/2)),top:Math.max(0,(k?k.Y:nd.Y)-sc.clientHeight/3),behavior:'smooth'})}
+function renderTree(){
+  const n=dosNiche;if(!n)return;const T=treeOf(n);if(!T.nodes[T.sel])T.sel='r';
+  const NW=214,NH=50,CW=274,RH=70,P=24;let slot=0;
+  const lay=(id,d)=>{const x=T.nodes[id];x.depth=d;x.X=P+d*CW;if(!x.kids.length){x.Y=P+slot++*RH}else{x.kids.forEach(k=>lay(k,d+1));x.Y=(T.nodes[x.kids[0]].Y+T.nodes[x.kids[x.kids.length-1]].Y)/2}};
+  lay('r',0);
+  const all=Object.values(T.nodes),maxD=Math.max(...all.map(x=>x.depth));
+  const box=$('bscroll').getBoundingClientRect();
+  const W=Math.max(box.width,P*2+(maxD+1)*CW+40),H=Math.max(box.height,P*2+slot*RH);
+  const off=Math.max(0,(H-(P*2+slot*RH))/2);
+  const svg=$('tree');svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const act=new Set(pathTo(T,T.sel).map(x=>x.id));
+  let edges='',flows='',nodes='';
+  for(const x of all){for(const k of x.kids){const c=T.nodes[k];
+    const x1=x.X+NW,y1=x.Y+off+NH/2,x2=c.X,y2=c.Y+off+NH/2,mx=x1+(x2-x1)/2,dy=y2-y1,sg=Math.sign(dy),ch=Math.min(10,Math.abs(dy)/2);
+    const d=dy===0?`M${x1},${y1}H${x2}`:`M${x1},${y1}H${mx-ch}L${mx},${y1+sg*ch}V${y2-sg*ch}L${mx+ch},${y2}H${x2}`;
+    const on=act.has(k),nw=newIds.has(k);
+    edges+=`<path d="${d}" pathLength="1" fill="none" stroke="${on?'#ff2d00':'#fff'}" stroke-width="${on?3:2}" opacity="${on?1:.6}" class="${nw?'draw':''}"/>`;
+    edges+=`<circle cx="${x1+6}" cy="${y1}" r="3.5" fill="#000" stroke="${on?'#ff2d00':'#fff'}" stroke-width="2"/><circle cx="${x2-6}" cy="${y2}" r="3.5" fill="#000" stroke="${on?'#ff2d00':'#fff'}" stroke-width="2"/>`;
+    if(on)flows+=`<path d="${d}" fill="none" stroke="#fff" stroke-width="3" class="flow"/>`;}}
+  let i=0;
+  for(const x of all){const y=x.Y+off,isSel=x.id===T.sel,on=act.has(x.id),[v]=verdictOf(x.o,x.d),nw=newIds.has(x.id);
+    let pins='';for(let p=0;p<6;p++){const px=x.X+20+p*34;pins+=`<line x1="${px}" x2="${px}" y1="${y-5}" y2="${y}" stroke="#fff" stroke-width="2"/><line x1="${px}" x2="${px}" y1="${y+NH}" y2="${y+NH+5}" stroke="#fff" stroke-width="2"/>`}
+    const t=x.t.length>25?x.t.slice(0,24)+'…':x.t;
+    nodes+=`<g class="node${nw?' new':''}" data-n="${x.id}" tabindex="0" role="button" aria-label="${esc(x.t)}" style="animation-delay:${nw?(i++)*.12+.25:0}s">${pins}<rect class="body" x="${x.X}" y="${y}" width="${NW}" height="${NH}" fill="${isSel?'#ff2d00':'#000'}" stroke="${on?'#ff2d00':'#fff'}" stroke-width="${isSel?3:2}"/><text x="${x.X+10}" y="${y+20}" font-size="13" font-weight="700" fill="${isSel?'#000':'#fff'}">${esc(t)}</text><text x="${x.X+10}" y="${y+38}" font-size="10.5" fill="${isSel?'#000':'#aaa'}">L${x.depth} · O${x.o} D${x.d} · ${({Pursue:'PURSUE','Narrow further':'NARROW',Weak:'WEAK'})[v]}</text>`;
+    if(!x.kids.length&&x.depth<6){const busy=treeBusy===x.id;nodes+=`<g class="grow${busy?' busy':''}" data-grow="${x.id}"><line x1="${x.X+NW}" x2="${x.X+NW+14}" y1="${y+NH/2}" y2="${y+NH/2}" stroke="#fff" stroke-width="2"/><rect x="${x.X+NW+14}" y="${y+NH/2-11}" width="22" height="22" fill="#000" stroke="#ff2d00" stroke-width="2"/><text x="${x.X+NW+25}" y="${y+NH/2+5}" font-size="16" font-weight="700" fill="#ff2d00" text-anchor="middle">${busy?'…':'+'}</text><title>Grow branches</title></g>`}
+    nodes+=`</g>`}
+  svg.innerHTML=edges+flows+nodes;
+  newIds.clear();
+  renderNodePanel(T);renderFunnel(T);
+}
+function renderNodePanel(T){
+  const nd=T.nodes[T.sel],L=LV[Math.min(nd.depth,5)],[v,c]=verdictOf(nd.o,nd.d),busy=treeBusy===nd.id;
+  $('nodePanel').innerHTML=`<div class="np"><div class="cap mute">Level ${nd.depth} of 6 · ${L[0]}</div><div class="depthbar">${[0,1,2,3,4,5].map(i=>`<i class="${i<=nd.depth?'on':''}"></i>`).join('')}</div>
+  <h2>${esc(nd.t)}</h2>
+  <div class="verd"><span class="v ${c}">${v}</span><span>Openness ${nd.o} · ${sig(nd.o)}</span><span>Demand ${nd.d} · ${sig(nd.d)}</span></div>
+  ${nd.why?`<p>${esc(nd.why)}</p>`:''}
+  ${nd.kids.length?`<div class="cap" style="font-size:11px;margin-top:14px">Compare branches · <span style="color:var(--sig)">openness</span> / demand</div><div class="cmp">${(()=>{const ks=nd.kids.map(k=>T.nodes[k]),best=ks.reduce((a,b)=>(b.o*.6+b.d*.4)>(a.o*.6+a.d*.4)?b:a,ks[0]);return ks.map(k=>`<button class="cr${k===best?' best':''}" data-n="${k.id}"><b>${k===best?'★ ':''}${esc(k.t)}</b><span class="mb o"><i style="width:${k.o}%"></i></span><span class="mb"><i style="width:${k.d}%"></i></span></button>`).join('')})()}</div>`:''}
+  <div class="lesson"><b>Learn: ${esc(L[1])}</b>${esc(L[2])}${nd.lesson?`<p style="margin-top:8px"><b style="display:inline;color:var(--sig)">In this niche:</b> ${esc(nd.lesson)}</p>`:''}</div>
+  <div class="hw"><b>Homework</b>${esc(nd.hw||L[3])}</div>
+  ${sample?`<div class="ask"><form id="askF"><input id="askQ" type="text" aria-label="Ask about this branch" placeholder="Ask anything about this branch…" autocomplete="off"><button>Ask</button></form><div class="qs">${['Who are the buyers, exactly?','How do people pay for this today?','What would a first version cost?','What words do insiders use?'].map(q=>`<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>${nd.ans?`<div class="ans">${esc(nd.ans)}</div>`:''}</div>`:''}
+  <div class="acts">${nd.depth<6?`<button class="btn" id="npGrow" style="background:var(--sig);color:#000" ${busy?'disabled':''}>${busy?'Growing…':nd.kids.length?'Regrow branches':'Grow branches +'}</button>`:''}${nd.id!=='r'?`<button class="btn ghost" id="npResearch">Research this branch</button><button class="btn ghost" id="npPrune">Prune</button>`:''}</div></div>`;
+}
+function renderFunnel(T){const p=pathTo(T,T.sel);
+  $('funnel').innerHTML=`<div class="cap" style="font-size:11px">Your path: broad to specific</div>`+p.map((x,i)=>`<button class="fr${x.id===T.sel?' on':''}" data-n="${x.id}"><span class="cap" style="font-size:10px">L${i} ${LV[Math.min(i,5)][0]}</span><span class="fb" style="width:${Math.max(28,100-i*14)}%">${esc(x.t)}</span><em>${x.o}</em></button>`).join('')}
+function selNode(id){const T=treeOf(dosNiche);if(!T.nodes[id])return;T.sel=id;save();renderTree();
+  const nd=T.nodes[id],sc=$('bscroll');const tx=nd.X-sc.clientWidth/3;sc.scrollTo({left:Math.max(0,tx),behavior:'smooth'})}
+$('tree').addEventListener('click',e=>{const g=e.target.closest('[data-grow]');if(g){grow(g.dataset.grow);return}const nn=e.target.closest('[data-n]');if(nn)selNode(nn.dataset.n)});
+$('tree').addEventListener('keydown',e=>{const nn=e.target.closest('[data-n]');if(!nn)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();selNode(nn.dataset.n)}if(e.key==='+'){grow(nn.dataset.n)}const T=treeOf(dosNiche),cur=T.nodes[nn.dataset.n];let to=null;if(e.key==='ArrowRight')to=cur.kids[0];if(e.key==='ArrowLeft')to=cur.p;if(e.key==='ArrowDown'||e.key==='ArrowUp'){const sib=cur.p?T.nodes[cur.p].kids:[];const i=sib.indexOf(cur.id);to=sib[i+(e.key==='ArrowDown'?1:-1)]}if(to){e.preventDefault();selNode(to);requestAnimationFrame(()=>$('tree').querySelector(`[data-n="${to}"]`)?.focus())}});
+$('funnel').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)selNode(b.dataset.n)});
+$('nodePanel').addEventListener('submit',e=>{e.preventDefault();const v=$('askQ').value.trim();if(v)askBranch(v)});
+$('nodePanel').addEventListener('click',e=>{const T=treeOf(dosNiche),nd=T.nodes[T.sel];const qb=e.target.closest('[data-q]');if(qb){askBranch(qb.dataset.q);return}const cr=e.target.closest('.cr[data-n]');if(cr){selNode(cr.dataset.n);return}
+  if(e.target.id==='npGrow')grow(nd.id);
+  if(e.target.id==='npPrune'){const p=nd.p;removeNode(T,nd.id);T.sel=p;save();renderTree();toast('Branch pruned')}
+  if(e.target.id==='npResearch'){const path=pathTo(T,nd.id);const root=dosNiche;openDos({id:'b'+hashStr(path.map(x=>x.t).join('>')),name:nd.t+' ('+root.name+')',ind:root.ind,seg:root.seg,crowd:100-nd.o,demand:nd.d,size:Math.max(1,(root.size||3)-1),cap:root.cap||2,skills:root.skills||[],moat:root.moat||'Brand',gap:nd.why,inc:root.inc||'',move:nd.hw||''})}});
+$('treeCenter').onclick=()=>{const T=treeOf(dosNiche),nd=T.nodes[T.sel],sc=$('bscroll');sc.scrollTo({left:Math.max(0,nd.X-sc.clientWidth/3),top:Math.max(0,nd.Y-sc.clientHeight/2),behavior:'smooth'})};
+$('treeCopy').onclick=()=>{const T=treeOf(dosNiche),p=pathTo(T,T.sel);const txt=p.map((x,i)=>`L${i} ${LV[Math.min(i,5)][0]}: ${x.t} (openness ${x.o}, demand ${x.d})${x.why?'\n   '+x.why:''}`).join('\n')+`\n\nLesson: ${LV[Math.min(p.length-1,5)][1]}\nHomework: ${p[p.length-1].hw||LV[Math.min(p.length-1,5)][3]}`;navigator.clipboard?.writeText(txt).then(()=>toast('Path copied'),()=>toast('Copy was blocked here'))};
+const tro=new ResizeObserver(()=>{if(dosNiche&&!$('dos').hidden)renderTree()});tro.observe($('bscroll'));
+
+
+
+let askBusy=false;
+async function askBranch(q){if(!sample||askBusy)return;const T=treeOf(dosNiche),nd=T.nodes[T.sel],path=pathTo(T,nd.id).map(x=>x.t);askBusy=true;nd.ans='Thinking…';renderNodePanel(T);
+  const prompt=`You are a patient startup mentor teaching a first-time founder about an industry. Their niche path, broad to specific: ${path.join(' > ')}. Industry: ${IND[dosNiche.ind]||''}.
+Question: ${q}
+Answer in under 120 words of plain text. Be concrete and specific to this niche; name real types of buyers, prices or channels where you can. End with one thing they can check themselves this week. No markdown.`;
+  try{let out='';await sample(prompt,{modelTier:'default',onText:({text})=>{out=text;nd.ans=text;const a=document.querySelector('#nodePanel .ans');if(a)a.textContent=text}});nd.ans=out||nd.ans}
+  catch(e){nd.ans=e?.code==='rate_limited'?'Too many questions at once. Try again in a moment.':'Could not get an answer right now.'}
+  askBusy=false;save();if(!$('dos').hidden)renderNodePanel(treeOf(dosNiche))}
+
+
+$('briefBtn').onclick=()=>{const n=dosNiche,R=(S.dos||{})[n.id],T=treeOf(n),s=n.id==='biz'?null:score(n);
+  const tree=(id,ind)=>{const x=T.nodes[id];return `${'  '.repeat(ind)}- ${x.t} (openness ${x.o}, demand ${x.d}, ${verdictOf(x.o,x.d)[0].toLowerCase()})${x.why?': '+x.why:''}\n`+x.kids.map(k=>tree(k,ind+1)).join('')};
+  const L=[`# ${n.name}`,`${IND[n.ind]||''} · ${SEG[n.seg]||''}`,s?`Monopoly ${s.mono} · Openness ${s.open} · Demand ${n.demand} · Fit ${s.fit} · Moat: ${n.moat}`:'',
+  '',`## The opportunity`,R?.summary||n.gap,'',`## Circuit`,tree('r',0),
+  R?.marketData?.length?'## Market data\n'+R.marketData.map(m=>`- ${m.label}: ${m.value} ${m.note?'('+m.note+')':''} ${okUrl(m.url)?m.url:''}`).join('\n')+'\n':'',
+  R?.competitors?.length?'## Competitors\n'+R.competitors.map(c=>`- ${c.name}: ${c.note} ${okUrl(c.url)?c.url:''}`).join('\n')+'\n':'',
+  R?.videos?.length?'## Videos\n'+R.videos.filter(v=>okUrl(v.url)).map(v=>`- ${v.title}: ${v.url}`).join('\n')+'\n':'',
+  R?.reads?.length?'## Reading\n'+R.reads.filter(v=>okUrl(v.url)).map(v=>`- ${v.title}: ${v.url}`).join('\n')+'\n':'',
+  '## Next 30 days',...(R?.nextSteps?.length?R.nextSteps:[n.move]).map((x,i)=>`${i+1}. ${x}`),'',`Made with Lacuna. Figures from AI research: check sources.`].filter(x=>x!=='');
+  navigator.clipboard?.writeText(L.join('\n')).then(()=>toast('Full brief copied'),()=>toast('Copy was blocked here'))};
+
+/* hero circuit, saved circuits, lessons */
+function drawHero(){const svg=$('heroC'),bb=svg.getBoundingClientRect(),w=Math.max(260,bb.width|0),h=Math.max(80,bb.height|0),r=rng(42);svg.setAttribute('viewBox',`0 0 ${w} ${h}`);let g='',fl='';const y0=(h-24)/2;let x=24,ys=[y0];
+  const pts=[[24,y0]];const cols=Math.max(4,Math.floor((w-60)/120));
+  g+=`<rect class="pad" x="14" y="${y0-12}" width="24" height="24" fill="#ff2d00"/>`;
+  let prev=[[38,y0]];
+  for(let c=1;c<=cols;c++){const X=24+c*((w-60)/cols);const next=[];
+    prev.forEach(([px,py],i)=>{const kids=c<3?2:1;for(let k=0;k<kids;k++){const ny=clamp(py+(kids===2?(k?1:-1)*((h-24)/(4*c)):(r()-.5)*20),12,h-36);const mx=px+(X-px)/2;const d=`M${px},${py}H${mx-6}L${mx},${py+Math.sign(ny-py)*Math.min(6,Math.abs(ny-py)/2)}V${ny-Math.sign(ny-py)*Math.min(6,Math.abs(ny-py)/2)}L${mx+6},${ny}H${X-10}`;
+      const hot=(i===0&&k===0);g+=`<path class="tr" pathLength="1" d="${d}" fill="none" stroke="${hot?'#ff2d00':'#fff'}" stroke-width="${hot?3:2}" style="animation-delay:${c*.35}s"/>`;if(hot)fl+=`<path class="fl" d="${d}" fill="none" stroke="#fff" stroke-width="3" style="animation-delay:${c*.35+1}s"/>`;
+      g+=`<rect class="pad" x="${X-10}" y="${ny-7}" width="20" height="14" fill="${hot?'#ff2d00':'#000'}" stroke="#fff" stroke-width="2" style="animation-delay:${c*.35+.5}s"/>`;next.push([X+10,ny])}});
+    prev=next.slice(0,4)}
+  g+=`<rect x="0" y="${h-22}" width="${w}" height="22" fill="#fff"/><text x="${w-10}" y="${h-7}" font-size="12" font-weight="700" fill="#000" text-anchor="end" font-family="IBM Plex Mono,monospace">GROW YOUR FIRST CIRCUIT →</text><text x="10" y="${h-7}" font-size="12" font-weight="700" fill="#000" font-family="IBM Plex Mono,monospace">BROAD → SPECIFIC</text>`;
+  svg.innerHTML=g+fl}
+$('heroC').onclick=()=>{const r=ranked();openDos(allNiches().find(n=>n.id===S.sel)||r[0].n)};
+$('heroC').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('heroC').onclick()}};
+const hro=new ResizeObserver(()=>drawHero());hro.observe($('heroC'));
+function nicheById(id){if(id==='biz')return bizNiche();return allNiches().find(n=>n.id===id)||(S.trees?.[id]?.meta)}
+function renderCircuits(){const T=S.trees||{},ids=Object.keys(T).reverse();
+  $('circN').textContent=ids.length?`${ids.length} saved`:'';
+  $('circList').innerHTML=ids.length?`<div class="circs">${ids.map(id=>{const t=T[id],nodes=Object.values(t.nodes),dmax=Math.max(...nodes.map(x=>x.depth||0)),sel=t.nodes[t.sel]||t.nodes.r;return `<button class="circ" data-circ="${esc(id)}"><span><b>${esc(t.nodes.r.t)}</b><span class="small mute" style="display:block">${nodes.length} chips · now at: ${esc(sel.t)}</span></span><span class="dp">${[0,1,2,3,4,5].map(i=>`<i class="${i<=dmax?'on':''}"></i>`).join('')}</span><span class="cap">Resume →</span></button>`}).join('')}</div>`:'<p class="mute">No circuits yet. Hit Investigate on any candidate and grow your first branch.</p>';
+  const reached=Math.max(-1,...Object.values(T).flatMap(t=>Object.values(t.nodes).map(x=>x.depth||0)));
+  $('lessN').textContent=`${Math.min(6,reached+1)} of 6 unlocked`;
+  $('lessons').innerHTML=LV.map((l,i)=>`<div class="${i<=reached?'':'lock'}"><b>L${i} ${l[0]}${i<=reached?'':' · locked'}</b>${i<=reached?`<strong>${esc(l[1])}.</strong> ${esc(l[2])}`:`Grow a circuit to level ${i} to unlock.`}</div>`).join('')}
+$('circList').addEventListener('click',e=>{const b=e.target.closest('[data-circ]');if(!b)return;const n=nicheById(b.dataset.circ);if(n)openDos(n);else toast('That niche is no longer on the map')});
+
+/* section nav highlight */
+const links=[...document.querySelectorAll('.top nav a')];
+const io=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){const id=en.target.id==='form'?'top':en.target.id;links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+id))}},{rootMargin:'-40% 0px -55% 0px'});
+['form','results','market','seven','circuits','method'].forEach(id=>io.observe($(id)));
+
+/* boot */
+$('pa').setAttribute('aria-pressed',S.path==='a');$('pb').setAttribute('aria-pressed',S.path==='b');
+renderForm();update();drawMini();
+let rt;const ro=new ResizeObserver(()=>{cancelAnimationFrame(rt);rt=requestAnimationFrame(()=>{draw();drawMini()})});ro.observe($('map'));
+initSample();
+}
+</script>
+</body>
+</html>
