@@ -1,7 +1,7 @@
 # Putting Lacuna on the web for free
 
 **Recommended host: GitHub Pages** (free for public repositories, and Hayden's GitHub account is already connected to Claude, so updates are one push).
-Planned address: **https://matthewcjacob1357-a11y.github.io/lacuna/**
+Planned address: **https://matthewcjacob1357-a11y.github.io/Lecuna/**
 
 The ready-to-upload website is the `site/` folder (also zipped as `lacuna-site.zip`).
 
@@ -13,10 +13,10 @@ The ready-to-upload website is the `site/` folder (also zipped as `lacuna-site.z
 
 ## Steps that need Hayden
 
-1. **Make the GitHub repository** (about 1 minute): go to https://github.com/new, name it `lacuna`, choose **Public**, and click Create. Then tell Claude "done". Claude pushes the site and turns on GitHub Pages. (Claude can't make a public repository for you; only private ones, and Pages on a private repo needs a paid plan.)
+1. **Make the GitHub repository** (about 1 minute): go to https://github.com/new, name it `Lecuna` (done), choose **Public**, and click Create. Then tell Claude "done". Claude pushes the site and turns on GitHub Pages. (Claude can't make a public repository for you; only private ones, and Pages on a private repo needs a paid plan.)
 2. **Google Search Console** (about 3 minutes, after the site is live):
    1. Open https://search.google.com/search-console and sign in with your Google account.
-   2. Add property, choose **URL prefix**, and enter `https://matthewcjacob1357-a11y.github.io/lacuna/`.
+   2. Add property, choose **URL prefix**, and enter `https://matthewcjacob1357-a11y.github.io/Lecuna/`.
    3. Choose the **HTML tag** method and copy only the `content="..."` value. Send it to Claude, who rebuilds and pushes the site with it.
    4. Click **Verify**, then open **Sitemaps** and submit `sitemap.xml`.
    5. Optional: in **URL inspection**, paste the address and click **Request indexing** to speed things up.

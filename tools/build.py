@@ -3,7 +3,7 @@
 
 Usage:
   python3 build.py [--src ../lacuna/index.html] [--out site] \
-                   [--url https://matthewcjacob1357-a11y.github.io/lacuna/] \
+                   [--url https://matthewcjacob1357-a11y.github.io/Lecuna/] \
                    [--gsc GOOGLE_VERIFICATION_TOKEN]
 
 Re-run it whenever lacuna/index.html changes, then upload the "site" folder.
@@ -21,7 +21,7 @@ DESC = ("Lacuna is a free niche finder for founders. Answer a few questions abou
 p = argparse.ArgumentParser()
 p.add_argument("--src", default=str(HERE.parent / "lacuna" / "index.html"))
 p.add_argument("--out", default=str(HERE / "site"))
-p.add_argument("--url", default="https://matthewcjacob1357-a11y.github.io/lacuna/")
+p.add_argument("--url", default="https://matthewcjacob1357-a11y.github.io/Lecuna/")
 p.add_argument("--gsc", default="", help="Google Search Console HTML-tag verification token")
 a = p.parse_args()
 base = a.url.rstrip("/") + "/"
