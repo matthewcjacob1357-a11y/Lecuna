@@ -150,10 +150,10 @@ input[type=range]{width:100%;accent-color:#fff;height:30px}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .short{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;align-items:center}
 
-.heat{display:grid;grid-template-columns:minmax(120px,170px) repeat(4,minmax(0,1fr));gap:0;align-items:stretch;border:3px solid #fff}
+.heat{display:grid;grid-template-columns:minmax(110px,200px) repeat(4,minmax(0,1fr));gap:0;align-items:stretch;border:3px solid #fff}
 .heat .h{font-size:11px;font-weight:700;text-transform:uppercase;padding:6px;border-bottom:2px solid #fff;border-left:2px solid #fff}
 .heat>span:first-child{border-bottom:2px solid #fff}
-.heat .rl{font-size:13px;padding:4px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid #fff;display:flex;align-items:center}
+.heat .rl{font-size:13px;padding:4px 8px;line-height:1.2;border-bottom:1px solid #fff;display:flex;align-items:center}
 .heat .rl i{display:none!important}
 .cell{border:0;border-left:2px solid #fff;border-bottom:1px solid #fff;height:30px;background:#000;font:700 12px "IBM Plex Mono",monospace;color:#fff}
 .cell:hover,.cell.sel{outline:3px solid #fff;outline-offset:-3px}
@@ -354,6 +354,15 @@ h1.rev{animation:rev .7s steps(8) both}
 .zoom button:last-child{border-right:0}
 #bmtip{position:absolute}
 .ghit{cursor:pointer}
+.hw .note{display:block;margin-top:10px}.hw .note .cap{display:block;font-size:11px;color:var(--mute);margin-bottom:4px}
+.hw textarea{width:100%;background:#000;color:#fff;border:2px solid #fff;font:inherit;font-size:14px;padding:8px 10px;resize:vertical}
+.hw textarea:focus{outline:none;border-color:var(--sig)}
+#unlock{position:fixed;left:24px;bottom:24px;z-index:60;background:#000;border:3px solid var(--sig);box-shadow:6px 6px 0 var(--sig);padding:12px 18px;display:grid;gap:2px;max-width:min(360px,calc(100vw - 48px));opacity:0;transform:translateX(-120%);pointer-events:none}
+#unlock .cap{font-size:11px;color:var(--sig)}#unlock b{font-family:'Archivo Black',sans-serif;font-size:28px;text-transform:uppercase;line-height:1.05}#unlock span:last-child{font-size:13px}
+#unlock.on{animation:unl 3.8s cubic-bezier(.2,.9,.2,1) forwards}
+@keyframes unl{0%{opacity:0;transform:translateX(-120%)}10%{opacity:1;transform:translateX(0)}85%{opacity:1;transform:translateX(0)}100%{opacity:0;transform:translateX(-120%)}}
+@media(prefers-reduced-motion:reduce){#unlock.on{animation:none;opacity:1;transform:none}}
+@media(max-width:600px){.boardbar{flex-wrap:nowrap;gap:6px;padding:8px 10px}.boardbar>.cap{font-size:11px;flex:1;min-width:0}.zoom button{min-width:34px}}
 </style>
 </head>
 <body>
@@ -899,7 +908,7 @@ const ICO={video:'<svg class="ico" viewBox="0 0 20 20" fill="none" stroke="curre
 const item=(ico,t,sub,url,tag)=>okUrl(url)?`<a class="ritem" href="${esc(url)}" target="_blank" rel="noopener">${ico}<span><b>${esc(t)}</b>${sub?`<span>${esc(sub)}</span>`:''}</span><em>${esc(tag||'Open ↗')}</em></a>`:`<div class="ritem">${ico}<span><b>${esc(t)}</b>${sub?`<span>${esc(sub)}</span>`:''}</span><em>${esc(tag||'')}</em></div>`;
 function openDos(n){if(!n)return;dosNiche=n;treeOf(n);lastFocus=document.activeElement;$('dos').hidden=false;document.body.style.overflow='hidden';$('dos').scrollTop=0;renderDos();$('dosBack').focus();
   if(sample&&!(S.dos||{})[n.id]&&!dosBusy)runDos()}
-function closeDos(){dosCtl?.abort();renderCircuits();$('dos').hidden=true;document.body.style.overflow='';lastFocus?.focus?.()}
+function closeDos(){dosCtl?.abort();renderCircuits();drawHero();$('dos').hidden=true;document.body.style.overflow='';lastFocus?.focus?.()}
 $('dosBack').onclick=closeDos;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dos').hidden)closeDos()});
 function renderDos(){
@@ -984,10 +993,13 @@ function removeNode(T,id,keep){const nd=T.nodes[id];if(!nd)return;nd.kids.forEac
 function seedFromScan(n,R){if(!R?.gaps?.length)return;const T=treeOf(n);if(T.nodes.r.kids.length)return;addKids(T,'r',R.gaps.slice(0,4).map(g=>({title:g.title,why:g.why,openness:g.openness,demand:clamp(T.nodes.r.d-5+(+g.size||3)*3,0,100)})));save()}
 function fallbackKids(T,id){const nd=T.nodes[id],opts=FB[Math.min(nd.depth,FB.length-1)],r=rng(hashStr(nd.t)+nd.depth);
   return opts.map(([t,w])=>({title:t,why:w,openness:clamp(nd.o+4+Math.round(r()*10),0,98),demand:clamp(nd.d-2-Math.round(r()*8),20,100)}))}
+function maxReached(){return Math.max(-1,...Object.values(S.trees||{}).flatMap(t=>Object.values(t.nodes).map(x=>x.depth||0)))}
+function checkUnlock(before){const now=maxReached();if(now<=before||now>5)return;const l=LV[now];let u=$('unlock');if(!u){u=document.createElement('div');u.id='unlock';u.setAttribute('role','status');document.body.appendChild(u)}
+  u.innerHTML=`<span class="cap">Field guide · level ${now} unlocked</span><b>${esc(l[0])}</b><span>${esc(l[1])}</span>`;u.classList.remove('on');void u.offsetWidth;u.classList.add('on');clearTimeout(u._t);u._t=setTimeout(()=>u.classList.remove('on'),3800)}
 async function grow(id){
-  const n=dosNiche,T=treeOf(n),nd=T.nodes[id];if(treeBusy)return;if(nd.depth>=6){toast('Deep enough. Go talk to customers.');return}
+  const n=dosNiche,T=treeOf(n),nd=T.nodes[id];if(treeBusy)return;const before=maxReached();if(nd.depth>=6){toast('Deep enough. Go talk to customers.');return}
   T.sel=id;
-  if(!sample){addKids(T,id,fallbackKids(T,id));save();renderTree();scrollToKids(id);return}
+  if(!sample){addKids(T,id,fallbackKids(T,id));save();renderTree();scrollToKids(id);checkUnlock(before);return}
   treeBusy=id;renderTree();
   const path=pathTo(T,id).map(x=>x.t);
   const prompt=`You help a founder narrow a market step by step, following Peter Thiel's Zero to One: find a small market one company could dominate, then expand.
@@ -998,7 +1010,7 @@ Give 3 narrower branches of "${path[path.length-1]}", each more specific and cle
 Return only JSON: {"branches":[{"title":"under 34 chars","why":"one sentence on why this is open","openness":0-100,"demand":0-100,"lesson":"one sentence that teaches the founder something true and specific about this industry","homework":"one concrete task to validate this branch this week"}]}`;
   try{const res=await sample.json(prompt,{modelTier:'default'});const b=Array.isArray(res?.branches)?res.branches:[];addKids(T,id,b.length?b:fallbackKids(T,id));}
   catch(e){toast(e?.code==='rate_limited'?'Slow down: try again shortly':'AI growth failed, used built-in branches');addKids(T,id,fallbackKids(T,id))}
-  treeBusy=null;save();if(!$('dos').hidden&&dosNiche===n){renderTree();scrollToKids(id)}
+  treeBusy=null;save();if(!$('dos').hidden&&dosNiche===n){renderTree();scrollToKids(id)}checkUnlock(before);
 }
 function scrollToKids(id){const T=treeOf(dosNiche),nd=T.nodes[id],sc=$('bscroll');if(!nd)return;const k=T.nodes[nd.kids[0]];const Z=S.zoom||1;sc.scrollTo({left:Math.max(0,(k?k.X:nd.X)*Z-(sc.clientWidth<600?70:sc.clientWidth/2)),top:Math.max(0,(k?k.Y:nd.Y)*Z-sc.clientHeight/3),behavior:'smooth'})}
 function renderTree(){
@@ -1026,6 +1038,7 @@ function renderTree(){
     const t=x.t.length>25?x.t.slice(0,24)+'…':x.t;
     nodes+=`<g class="node${nw?' new':''}" data-n="${x.id}" tabindex="0" role="button" aria-label="${esc(x.t)}" style="animation-delay:${nw?(i++)*.12+.25:0}s">${pins}<rect class="body" x="${x.X}" y="${y}" width="${NW}" height="${NH}" fill="${isSel?'#ff2d00':'#000'}" stroke="${on?'#ff2d00':'#fff'}" stroke-width="${isSel?3:2}"/><text x="${x.X+10}" y="${y+20}" font-size="13" font-weight="700" fill="${isSel?'#000':'#fff'}">${esc(t)}</text><text x="${x.X+10}" y="${y+38}" font-size="10.5" fill="${isSel?'#000':'#aaa'}">L${x.depth} · O${x.o} D${x.d} · ${({Pursue:'PURSUE','Narrow further':'NARROW',Weak:'WEAK'})[v]}</text>`;
     if(!x.kids.length&&x.depth<6){const busy=treeBusy===x.id;nodes+=`<g class="grow${busy?' busy':''}" data-grow="${x.id}"><line x1="${x.X+NW}" x2="${x.X+NW+14}" y1="${y+NH/2}" y2="${y+NH/2}" stroke="#fff" stroke-width="2"/><rect x="${x.X+NW+14}" y="${y+NH/2-11}" width="22" height="22" fill="#000" stroke="#ff2d00" stroke-width="2"/><text x="${x.X+NW+25}" y="${y+NH/2+5}" font-size="16" font-weight="700" fill="#ff2d00" text-anchor="middle">${busy?'…':'+'}</text><title>Grow branches</title></g>`}
+    if(x.note&&x.note.trim())nodes+=`<rect x="${x.X+NW-14}" y="${y+6}" width="8" height="8" fill="${isSel?'#000':'#fff'}"><title>Has your notes</title></rect>`;
     nodes+=`</g>`}
   svg.innerHTML=edges+flows+nodes;
   newIds.clear();
@@ -1039,7 +1052,7 @@ function renderNodePanel(T){
   ${nd.why?`<p>${esc(nd.why)}</p>`:''}
   ${nd.kids.length?`<div class="cap" style="font-size:11px;margin-top:14px">Compare branches · <span style="color:var(--sig)">openness</span> / demand</div><div class="cmp">${(()=>{const ks=nd.kids.map(k=>T.nodes[k]),best=ks.reduce((a,b)=>(b.o*.6+b.d*.4)>(a.o*.6+a.d*.4)?b:a,ks[0]);return ks.map(k=>`<button class="cr${k===best?' best':''}" data-n="${k.id}"><b>${k===best?'★ ':''}${esc(k.t)}</b><span class="mb o"><i style="width:${k.o}%"></i></span><span class="mb"><i style="width:${k.d}%"></i></span></button>`).join('')})()}</div>`:''}
   <div class="lesson"><b>Learn: ${esc(L[1])}</b>${esc(L[2])}${nd.lesson?`<p style="margin-top:8px"><b style="display:inline;color:var(--sig)">In this niche:</b> ${esc(nd.lesson)}</p>`:''}</div>
-  <div class="hw"><b>Homework</b>${esc(nd.hw||L[3])}</div>
+  <div class="hw"><b>Homework</b>${esc(nd.hw||L[3])}<label class="note"><span class="cap">Your answer · saved with this branch</span><textarea id="npNote" rows="3" placeholder="What did you find out? Names, prices, quotes from buyers…">${esc(nd.note||'')}</textarea></label></div>
   ${sample?`<div class="ask"><form id="askF"><input id="askQ" type="text" aria-label="Ask about this branch" placeholder="Ask anything about this branch…" autocomplete="off"><button>Ask</button></form><div class="qs">${['Who are the buyers, exactly?','How do people pay for this today?','What would a first version cost?','What words do insiders use?'].map(q=>`<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>${nd.ans?`<div class="ans">${esc(nd.ans)}</div>`:''}</div>`:''}
   <div class="acts">${nd.depth<6?`<button class="btn" id="npGrow" style="background:var(--sig);color:#000" ${busy?'disabled':''}>${busy?'Growing…':nd.kids.length?'Regrow branches':'Grow branches +'}</button>`:''}${nd.id!=='r'?`<button class="btn ghost" id="npResearch">Research this branch</button><button class="btn ghost" id="npPrune">Prune</button>`:''}</div></div>`;
 }
@@ -1050,6 +1063,7 @@ function selNode(id){const T=treeOf(dosNiche);if(!T.nodes[id])return;T.sel=id;sa
 $('tree').addEventListener('click',e=>{const g=e.target.closest('[data-grow]');if(g){grow(g.dataset.grow);return}const nn=e.target.closest('[data-n]');if(nn)selNode(nn.dataset.n)});
 $('tree').addEventListener('keydown',e=>{const nn=e.target.closest('[data-n]');if(!nn)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();selNode(nn.dataset.n)}if(e.key==='+'){grow(nn.dataset.n)}const T=treeOf(dosNiche),cur=T.nodes[nn.dataset.n];let to=null;if(e.key==='ArrowRight')to=cur.kids[0];if(e.key==='ArrowLeft')to=cur.p;if(e.key==='ArrowDown'||e.key==='ArrowUp'){const sib=cur.p?T.nodes[cur.p].kids:[];const i=sib.indexOf(cur.id);to=sib[i+(e.key==='ArrowDown'?1:-1)]}if(to){e.preventDefault();selNode(to);requestAnimationFrame(()=>$('tree').querySelector(`[data-n="${to}"]`)?.focus())}});
 $('funnel').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)selNode(b.dataset.n)});
+$('nodePanel').addEventListener('input',e=>{if(e.target.id!=='npNote')return;const T=treeOf(dosNiche),nd=T.nodes[T.sel];const had=!!(nd.note||'').trim();nd.note=e.target.value.slice(0,2000);clearTimeout(window._nt);window._nt=setTimeout(()=>{save();if(had===!!nd.note.trim())return;const ae=document.activeElement===e.target;renderTree();if(ae){const t=$('npNote');t?.focus();t?.setSelectionRange(t.value.length,t.value.length)}},400)});
 $('nodePanel').addEventListener('submit',e=>{e.preventDefault();const v=$('askQ').value.trim();if(v)askBranch(v)});
 $('nodePanel').addEventListener('click',e=>{const T=treeOf(dosNiche),nd=T.nodes[T.sel];const qb=e.target.closest('[data-q]');if(qb){askBranch(qb.dataset.q);return}const cr=e.target.closest('.cr[data-n]');if(cr){selNode(cr.dataset.n);return}
   if(e.target.id==='npGrow')grow(nd.id);
@@ -1057,7 +1071,7 @@ $('nodePanel').addEventListener('click',e=>{const T=treeOf(dosNiche),nd=T.nodes[
   if(e.target.id==='npResearch'){const path=pathTo(T,nd.id);const root=dosNiche;openDos({id:'b'+hashStr(path.map(x=>x.t).join('>')),name:nd.t+' ('+root.name+')',ind:root.ind,seg:root.seg,crowd:100-nd.o,demand:nd.d,size:Math.max(1,(root.size||3)-1),cap:root.cap||2,skills:root.skills||[],moat:root.moat||'Brand',gap:nd.why,inc:root.inc||'',move:nd.hw||''})}});
 $('zIn').onclick=()=>{S.zoom=clamp((S.zoom||1)+.15,.5,1.6);renderTree()};$('zOut').onclick=()=>{S.zoom=clamp((S.zoom||1)-.15,.5,1.6);renderTree()};
 $('treeCenter').onclick=()=>{const T=treeOf(dosNiche),nd=T.nodes[T.sel],sc=$('bscroll');sc.scrollTo({left:Math.max(0,nd.X-sc.clientWidth/3),top:Math.max(0,nd.Y-sc.clientHeight/2),behavior:'smooth'})};
-$('treeCopy').onclick=()=>{const T=treeOf(dosNiche),p=pathTo(T,T.sel);const txt=p.map((x,i)=>`L${i} ${LV[Math.min(i,5)][0]}: ${x.t} (openness ${x.o}, demand ${x.d})${x.why?'\n   '+x.why:''}`).join('\n')+`\n\nLesson: ${LV[Math.min(p.length-1,5)][1]}\nHomework: ${p[p.length-1].hw||LV[Math.min(p.length-1,5)][3]}`;navigator.clipboard?.writeText(txt).then(()=>toast('Path copied'),()=>toast('Copy was blocked here'))};
+$('treeCopy').onclick=()=>{const T=treeOf(dosNiche),p=pathTo(T,T.sel);const txt=p.map((x,i)=>`L${i} ${LV[Math.min(i,5)][0]}: ${x.t} (openness ${x.o}, demand ${x.d})${x.why?'\n   '+x.why:''}${x.note?'\n   My notes: '+x.note.replace(/\n+/g,' '):''}`).join('\n')+`\n\nLesson: ${LV[Math.min(p.length-1,5)][1]}\nHomework: ${p[p.length-1].hw||LV[Math.min(p.length-1,5)][3]}`;navigator.clipboard?.writeText(txt).then(()=>toast('Path copied'),()=>toast('Copy was blocked here'))};
 const tro=new ResizeObserver(()=>{if(dosNiche&&!$('dos').hidden)renderTree()});tro.observe($('bscroll'));
 
 
@@ -1073,7 +1087,7 @@ Answer in under 120 words of plain text. Be concrete and specific to this niche;
 
 
 $('briefBtn').onclick=()=>{const n=dosNiche,R=(S.dos||{})[n.id],T=treeOf(n),s=n.id==='biz'?null:score(n);
-  const tree=(id,ind)=>{const x=T.nodes[id];return `${'  '.repeat(ind)}- ${x.t} (openness ${x.o}, demand ${x.d}, ${verdictOf(x.o,x.d)[0].toLowerCase()})${x.why?': '+x.why:''}\n`+x.kids.map(k=>tree(k,ind+1)).join('')};
+  const tree=(id,ind)=>{const x=T.nodes[id];return `${'  '.repeat(ind)}- ${x.t} (openness ${x.o}, demand ${x.d}, ${verdictOf(x.o,x.d)[0].toLowerCase()})${x.why?': '+x.why:''}\n${x.note?`${'  '.repeat(ind+1)}> My notes: ${x.note.replace(/\n+/g,' ')}\n`:''}`+x.kids.map(k=>tree(k,ind+1)).join('')};
   const L=[`# ${n.name}`,`${IND[n.ind]||''} · ${SEG[n.seg]||''}`,s?`Monopoly ${s.mono} · Openness ${s.open} · Demand ${n.demand} · Fit ${s.fit} · Moat: ${n.moat}`:'',
   '',`## The opportunity`,R?.summary||n.gap,'',`## Circuit`,tree('r',0),
   R?.marketData?.length?'## Market data\n'+R.marketData.map(m=>`- ${m.label}: ${m.value} ${m.note?'('+m.note+')':''} ${okUrl(m.url)?m.url:''}`).join('\n')+'\n':'',
@@ -1102,9 +1116,10 @@ function drawHero(){const svg=$('heroC'),bb=svg.getBoundingClientRect(),w=Math.m
       const hot=(i===0&&k===0);g+=`<path class="tr" pathLength="1" d="${d}" fill="none" stroke="${hot?'#ff2d00':'#fff'}" stroke-width="${hot?3:2}" style="animation-delay:${c*.35}s"/>`;if(hot)fl+=`<path class="fl" d="${d}" fill="none" stroke="#fff" stroke-width="3" style="animation-delay:${c*.35+1}s"/>`;
       g+=`<rect class="pad" x="${X-10}" y="${ny-7}" width="20" height="14" fill="${hot?'#ff2d00':'#000'}" stroke="#fff" stroke-width="2" style="animation-delay:${c*.35+.5}s"/>`;next.push([X+10,ny])}});
     prev=next.slice(0,4)}
-  g+=`<rect x="0" y="${h-22}" width="${w}" height="22" fill="#fff"/><text x="${w-10}" y="${h-7}" font-size="12" font-weight="700" fill="#000" text-anchor="end" font-family="IBM Plex Mono,monospace">GROW YOUR FIRST CIRCUIT →</text><text x="10" y="${h-7}" font-size="12" font-weight="700" fill="#000" font-family="IBM Plex Mono,monospace">BROAD → SPECIFIC</text>`;
+  g+=`<rect x="0" y="${h-22}" width="${w}" height="22" fill="#fff"/><text x="${w-10}" y="${h-7}" font-size="12" font-weight="700" fill="#000" text-anchor="end" font-family="IBM Plex Mono,monospace">${(()=>{const k=lastTree();if(!k)return 'GROW YOUR FIRST CIRCUIT →';const t=S.trees[k].nodes.r.t,m=Math.max(6,Math.floor((w-175)/7.4)-10);return esc('RESUME: '+(t.length>m?t.slice(0,m-1)+'…':t)+' →')})()}</text><text x="10" y="${h-7}" font-size="12" font-weight="700" fill="#000" font-family="IBM Plex Mono,monospace">BROAD → SPECIFIC</text>`;
   svg.innerHTML=g+fl}
-$('heroC').onclick=()=>{const r=ranked();openDos(allNiches().find(n=>n.id===S.sel)||r[0].n)};
+function lastTree(){const ks=Object.keys(S.trees||{}).filter(k=>nicheById(k));return ks[ks.length-1]}
+$('heroC').onclick=()=>{const k=lastTree();if(k){openDos(nicheById(k));return}const r=ranked();openDos(allNiches().find(n=>n.id===S.sel)||r[0].n)};
 $('heroC').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('heroC').onclick()}};
 const hro=new ResizeObserver(()=>drawHero());hro.observe($('heroC'));
 function nicheById(id){const c=(S.custom||[]).find(x=>x.id===id);if(c)return c;if(id==='biz')return bizNiche();return allNiches().find(n=>n.id===id)||(S.trees?.[id]?.meta)}
