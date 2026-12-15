@@ -345,6 +345,15 @@ h1.rev{animation:rev .7s steps(8) both}
 .gloss div{padding:10px 12px;border-right:2px solid #fff;border-bottom:2px solid #fff}
 .gloss b{display:block;color:var(--sig);text-transform:uppercase;font-size:12px}
 @media(max-width:600px){.dhead{gap:8px;padding:8px 12px}.dhead .btn{min-height:40px;padding:6px 10px;font-size:12px}#briefBtn{margin-left:auto!important}.dhead>.cap{display:none}.boardbar .small{display:none}.boardbar .btn{min-height:38px;padding:4px 10px;font-size:12px}.board{top:0}}
+
+.own{display:flex;border:3px solid var(--sig);margin-bottom:16px}
+.own input{border:0!important;flex:1}
+.own button{border:0;border-left:3px solid var(--sig);background:var(--sig);color:#000;font-weight:700;padding:0 14px;text-transform:uppercase;font-size:13px;white-space:nowrap}
+.zoom{display:flex;border:2px solid #fff}
+.zoom button{background:#000;border:0;border-right:2px solid #fff;min-width:38px;min-height:38px;font-weight:700;font-size:16px}
+.zoom button:last-child{border-right:0}
+#bmtip{position:absolute}
+.ghit{cursor:pointer}
 </style>
 </head>
 <body>
@@ -385,7 +394,7 @@ h1.rev{animation:rev .7s steps(8) both}
     <div class="cap"><span id="restitle">Monopoly candidates, ranked</span><span class="mute" id="rescount"></span></div>
     <p class="mute small" id="ressub" style="margin:-6px 0 14px"></p>
     <div id="resA">
-      <div class="nod" id="nod"></div><div class="list" id="list"></div>
+      <form class="own" id="ownF"><input type="text" id="ownQ" aria-label="Your own idea" placeholder="Or type your own idea, e.g. bookkeeping for tattoo studios" autocomplete="off"><button>Grow it →</button></form><div class="nod" id="nod"></div><div class="list" id="list"></div>
       <div class="short" id="short"></div>
       <div class="panel" id="detail" aria-live="polite"></div>
     </div>
@@ -438,7 +447,7 @@ h1.rev{animation:rev .7s steps(8) both}
   <div class="dhead"><button class="btn ghost" id="dosBack">← Candidates</button><span class="cap">Niche circuit</span><span class="cap mute" id="dosStatus"></span><button class="btn ghost" id="briefBtn" style="margin-left:auto">Copy full brief</button></div>
   <div class="dbody2">
     <section class="board" aria-label="Niche circuit">
-      <div class="boardbar"><span class="cap">Grow the circuit</span><span class="small mute">Tap a chip. Grow it into narrower niches.</span><button class="btn ghost" id="treeCenter">Center</button><button class="btn ghost" id="treeCopy">Copy path</button></div>
+      <div class="boardbar"><span class="cap">Grow the circuit</span><span class="small mute">Tap a chip. Grow it into narrower niches.</span><div class="zoom"><button id="zOut" aria-label="Zoom out">−</button><button id="zIn" aria-label="Zoom in">+</button></div><button class="btn ghost" id="treeCenter">Center</button><button class="btn ghost" id="treeCopy">Copy path</button></div>
       <div class="bscroll" id="bscroll"><svg id="tree" role="img" aria-label="Branching tree of niches"></svg></div>
       <div class="funnel" id="funnel"></div>
     </section>
@@ -535,7 +544,7 @@ for(const k in COL)COL[k]='#fff';
 const colOf=n=>COL[n.ind]||'#fff';
 
 /* scoring */
-const allNiches=()=>NICHES.concat(S.ai);
+const allNiches=()=>NICHES.concat(S.ai,S.custom||[]);
 function score(n){
   const a=S.a,open=100-n.crowd;
   const w=a.risk==='safe'?[.45,.45]:a.risk==='bold'?[.75,.15]:[.6,.3];
@@ -703,9 +712,10 @@ function drawB(){
   const gs=gapsB();
   gs.forEach((p,i)=>{const x=sx(p.x),y=sy(p.y),r=clamp(p.d*Math.min(w,h)/100*.45,14,48);
     g+=`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#ff2d00" stroke-width="${i?1:1.6}" stroke-opacity="${i?.6:1}"/><circle cx="${x}" cy="${y}" r="3" fill="#ff2d00"/>`;
+    g+=`<circle class="ghit" data-g="${i}" cx="${x}" cy="${y}" r="${Math.max(r,18)}" fill="transparent"/>`;
     labels.push({x,y,r:6,t:p.title,box:i===0,stroke:'#ff2d00',fill:i?'#ff2d00':'#000'})});
-  (S.aib?.gaps||[]).forEach(p=>{const x=sx(clamp(+p.price||50,0,100)),y=sy(clamp(+p.focus||50,0,100));g+=`<circle cx="${x}" cy="${y}" r="12" fill="none" stroke="#ff2d00" stroke-dasharray="3 3"/>`;labels.push({x,y,r:12,t:String(p.title||'').slice(0,34),fill:'#ff2d00'})});
-  S.b.comps.forEach(c=>{const x=sx(c.p),y=sy(c.f);g+=`<circle cx="${x}" cy="${y}" r="6" fill="#fff"/>`;if(c.n.trim())labels.push({x,y,r:5,t:c.n})});
+  (S.aib?.gaps||[]).forEach(p=>{const x=sx(clamp(+p.price||50,0,100)),y=sy(clamp(+p.focus||50,0,100));g+=`<circle cx="${x}" cy="${y}" r="12" fill="none" stroke="#ff2d00" stroke-dasharray="3 3"/>`;g+=`<circle class="ghit" data-g="s${(S.aib.gaps).indexOf(p)}" cx="${x}" cy="${y}" r="18" fill="transparent"/>`;labels.push({x,y,r:12,t:String(p.title||'').slice(0,34),fill:'#ff2d00'})});
+  S.b.comps.forEach((c,ci)=>{const x=sx(c.p),y=sy(c.f);g+=`<circle cx="${x}" cy="${y}" r="6" fill="#fff"/><circle data-c="${ci}" cx="${x}" cy="${y}" r="14" fill="transparent"/>`;if(c.n.trim())labels.push({x,y,r:5,t:c.n})});
   (S.aib?.competitors||[]).forEach(c=>{const x=sx(clamp(+c.price||50,0,100)),y=sy(clamp(+c.focus||50,0,100));g+=`<circle cx="${x}" cy="${y}" r="6" fill="#000" stroke="#fff" stroke-width="2"/>`;labels.push({x,y,r:5,t:String(c.name||'').slice(0,28),fill:'#aaa'})});
   const yx=sx(S.b.price),yy=sy(S.b.focus);
   g+=`<circle cx="${yx}" cy="${yy}" r="9" fill="none" stroke="#ff2d00" stroke-width="2"/><circle cx="${yx}" cy="${yy}" r="3.5" fill="#ff2d00"/>`;
@@ -739,7 +749,7 @@ function renderA(){
   const top=r.slice(0,10);
   if(!S.sel||!allNiches().some(n=>n.id===S.sel))S.sel=top[0]?.n.id;
   {const k=top.map(x=>x.n.id).join();$('list').classList.toggle('anim',k!==renderA._k);renderA._k=k;}
-  $('list').innerHTML=top.map(x=>`<div class="rw"><button class="row" data-id="${x.n.id}" aria-current="${x.n.id===S.sel}"><i class="d" style="background:${colOf(x.n)}"></i><span><b>${esc(x.n.name)}${x.n.ai?'<span class="tag">Scan</span>':''}</b><span class="s">${esc(IND[x.n.ind]||x.n.ind)} · ${esc(SEG[x.n.seg]||'')} · ${esc(x.n.moat)}</span></span><span class="meter"><span class="track"><i style="width:${x.s.total}%"></i></span><em>${x.s.total}</em></span></button><button class="inv" data-inv="${x.n.id}" aria-label="Investigate ${esc(x.n.name)}">Investigate →</button></div>`).join('')||'<p class="mute">No niches mapped here yet. Unmapped can mean undiscovered.</p>';
+  $('list').innerHTML=top.map(x=>`<div class="rw"><button class="row" data-id="${x.n.id}" aria-current="${x.n.id===S.sel}"><i class="d" style="background:${colOf(x.n)}"></i><span><b>${esc(x.n.name)}${x.n.ai?'<span class="tag">Scan</span>':''}${x.n.own?'<span class="tag">Yours</span>':''}</b><span class="s">${esc(IND[x.n.ind]||x.n.ind)} · ${esc(SEG[x.n.seg]||'')} · ${esc(x.n.moat)}</span></span><span class="meter"><span class="track"><i style="width:${x.s.total}%"></i></span><em>${x.s.total}</em></span></button><button class="inv" data-inv="${x.n.id}" aria-label="Investigate ${esc(x.n.name)}">Investigate →</button></div>`).join('')||'<p class="mute">No niches mapped here yet. Unmapped can mean undiscovered.</p>';
   const cur=allNiches().find(n=>n.id===S.sel)||top[0]?.n;
   if(cur){const s=score(cur),saved=S.short.includes(cur.id),ck=checks(cur,s);
   $('detail').innerHTML=`<div class="top"><div><div class="cap mute" style="font-size:12px;display:flex;align-items:center;gap:8px"><i style="width:8px;height:8px;border-radius:50%;background:${colOf(cur)}"></i>${esc(IND[cur.ind]||cur.ind)} · ${esc(SEG[cur.seg]||'')}</div><h3 style="margin-top:8px">${esc(cur.name)}</h3><div class="k">Likely moat: ${esc(cur.moat)} · needs ${esc(BUD[(cur.cap||2)-1]).toLowerCase()}</div></div><div class="big">${s.mono}<small>Monopoly</small></div></div>
@@ -759,16 +769,19 @@ function verdictHTML(n,s){const [v,c]=verdictOf(s.open,n.demand);const rs=[];
   return `<div class="verdbig"><span class="cap">Verdict</span><b class="${c}">${v}</b></div><div class="reasons">${rs.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`}
 function renderNod(){const open=NICHES.filter(n=>n.crowd<40&&n.demand>=58);const d=new Date(),day=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);const n=open[day%open.length];
   $('nod').innerHTML=`<div><b>Niche of the day</b><div style="font-weight:700;margin-top:4px">${esc(n.name)}</div><div class="small mute">${esc(n.gap)}</div></div><button class="inv" data-inv="${n.id}">Grow it →</button>`}
+function gapNiche(t,why,open,move){const seg=(SEG[S.b.seg]||'customers').toLowerCase(),name=/ for /i.test(t)?t:`${t} for ${seg}`;
+  return {id:'bg'+hashStr(name+S.b.ind),name,ind:S.b.ind,seg:S.b.seg,crowd:clamp(100-Math.round(open),5,95),demand:60,size:2,cap:2,skills:[],moat:'Focus',gap:why||'Open ground on your positioning map.',inc:S.b.comps.map(c=>c.n).filter(Boolean).join(', ')||'No rivals entered',move:move||''}}
+function bGapList(){const out=gapsB().map(p=>({p,n:gapNiche(p.title,'',clamp(40+p.d*1.4,0,95))}));(S.aib?.gaps||[]).forEach(g=>out.push({p:g,n:gapNiche(String(g.title||'Gap'),String(g.why||''),clamp(+g.openness||70,0,100),g.firstMove)}));return out}
 function renderB(){
   $('restitle').textContent=`Ways out of competition for ${S.b.name||'your business'}`;$('rescount').textContent='';
   $('ressub').textContent='Empty ground between your rivals, markets your customers\' complaints point to, and adjacent niches you could own.';
   const seg=SEG[S.b.seg].toLowerCase(),cards=[];
   gapsB().forEach((p,i)=>{const nr=S.b.comps.map(c=>({c,d:Math.hypot(c.p-p.x,c.f-p.y)})).sort((a,b)=>a.d-b.d)[0];
-    cards.push({c:'#ff2d00',k:i===0?'Widest open ground':'Open ground',t:p.title,body:`A ${p.title.toLowerCase()} for ${seg}. The nearest rival${nr?`, ${nr.c.n||'unnamed'},`:''} sits ${Math.round(nr?nr.d:0)} points away.`,foot:p.x>S.b.price+15?'Move upmarket: add service and proof, sell on value, not price.':p.x<S.b.price-15?'Go leaner: cut to one job and own the buyers the leaders overcharge.':p.y>S.b.focus+15?'Narrow down: dominate one sub-segment before anyone notices it.':'Broaden your appeal while keeping your price.'})});
-  (S.aib?.gaps||[]).forEach(g=>cards.push({c:'#ff2d00',k:'Deep scan',t:String(g.title||''),body:String(g.why||''),foot:g.firstMove?'First move: '+g.firstMove:''}));
-  S.b.pains.forEach(k=>{const p=PAINS[k];cards.push({c:'#ffd84a',k:`Customers say "${p[0].toLowerCase()}"`,t:p[1],body:p[2],foot:''})});
-  NICHES.filter(n=>n.ind===S.b.ind).sort((a,b)=>(a.crowd-a.demand*.5)-(b.crowd-b.demand*.5)).slice(0,3).forEach(n=>cards.push({c:COL[n.ind],k:'Adjacent niche',t:n.name,body:n.gap,foot:'Small market to own first: '+n.move}));
-  $('gaps').innerHTML=cards.map(c=>`<div class="gap"><i class="d" style="background:${c.c}"></i><div><span class="k cap">${esc(c.k)}</span><h3>${esc(c.t)}</h3><p>${esc(c.body)}</p>${c.foot?`<p class="small mute">${esc(c.foot)}</p>`:''}</div></div>`).join('')||'<p class="mute">Add a rival to see open ground.</p>';
+    cards.push({gn:i,c:'#ff2d00',k:i===0?'Widest open ground':'Open ground',t:p.title,body:`A ${p.title.toLowerCase()} for ${seg}. The nearest rival${nr?`, ${nr.c.n||'unnamed'},`:''} sits ${Math.round(nr?nr.d:0)} points away.`,foot:p.x>S.b.price+15?'Move upmarket: add service and proof, sell on value, not price.':p.x<S.b.price-15?'Go leaner: cut to one job and own the buyers the leaders overcharge.':p.y>S.b.focus+15?'Narrow down: dominate one sub-segment before anyone notices it.':'Broaden your appeal while keeping your price.'})});
+  (S.aib?.gaps||[]).forEach((g,j)=>cards.push({gn:gapsB().length+j,c:'#ff2d00',k:'Deep scan',t:String(g.title||''),body:String(g.why||''),foot:g.firstMove?'First move: '+g.firstMove:''}));
+  S.b.pains.forEach(k=>{const p=PAINS[k];cards.push({pn:k,c:'#fff',k:`Customers say "${p[0].toLowerCase()}"`,t:p[1],body:p[2],foot:''})});
+  NICHES.filter(n=>n.ind===S.b.ind).sort((a,b)=>(a.crowd-a.demand*.5)-(b.crowd-b.demand*.5)).slice(0,3).forEach(n=>cards.push({nid:n.id,c:COL[n.ind],k:'Adjacent niche',t:n.name,body:n.gap,foot:'Small market to own first: '+n.move}));
+  $('gaps').innerHTML=cards.map(c=>`<div class="gap"><i class="d" style="background:${c.c}"></i><div><span class="k cap">${esc(c.k)}</span><h3>${esc(c.t)}</h3><p>${esc(c.body)}</p>${c.foot?`<p class="small mute">${esc(c.foot)}</p>`:''}${c.gn!=null?`<button class="inv" data-gn="${c.gn}" style="margin-top:10px">Grow this gap →</button>`:c.pn?`<button class="inv" data-pn="${c.pn}" style="margin-top:10px">Grow this gap →</button>`:c.nid?`<button class="inv" data-inv="${c.nid}" style="margin-top:10px">Grow it →</button>`:''}</div></div>`).join('')||'<p class="mute">Add a rival to see open ground.</p>';
   const sv=S.b.seven,tot=Object.values(sv).reduce((a,b)=>a+b,0);
   $('sevtotal').textContent=`${tot} of 14`;
   $('sevbars').innerHTML=SEVEN.map(([k,t])=>`<div class="b"><span>${t}</span><span class="t"><i style="width:${sv[k]/2*100}%;background:${sv[k]===2?'#fff':sv[k]===1?'#888':'#ff2d00'}"></i></span><em>${['No','Partly','Yes'][sv[k]]}</em></div>`).join('');
@@ -792,6 +805,8 @@ $('results').addEventListener('click',e=>{
   const t=e.target.closest('button,a');if(!t)return;
   if(t.id==='clearcell'){e.preventDefault();S.cell=null;update();return}
   if(t.dataset.id){S.sel=t.dataset.id;update();return}
+  if(t.dataset.pn){const q=PAINS[t.dataset.pn];if(q)openDos(gapNiche(q[1],q[2],70));return}
+  if(t.dataset.gn!=null){const x=bGapList()[+t.dataset.gn];if(x)openDos(x.n);return}
   if(t.dataset.inv){S.sel=t.dataset.inv;update();openDos(allNiches().find(n=>n.id===t.dataset.inv));return}
   if(t.id==='dive'){openDos(allNiches().find(n=>n.id===S.sel));return}
   if(t.id==='divebiz'){openDos(bizNiche());return}
@@ -800,8 +815,13 @@ $('results').addEventListener('click',e=>{
     navigator.clipboard?.writeText(txt).then(()=>toast('Summary copied'),()=>toast('Copy was blocked here'))}
 });
 $('selinv').onclick=()=>openDos(S.path==='a'?allNiches().find(n=>n.id===S.sel):bizNiche());
-$('map').addEventListener('click',e=>{const c=e.target.closest('[data-id]');if(!c||S.path!=='a')return;S.sel=c.dataset.id;update()});
-$('map').addEventListener('pointermove',e=>{const c=e.target.closest('[data-id]'),tip=$('tip');if(!c||S.path!=='a'){tip.classList.remove('on');return}const n=allNiches().find(x=>x.id===c.dataset.id);if(!n){tip.classList.remove('on');return}const s=score(n),i=ranked().findIndex(x=>x.n.id===n.id);tip.innerHTML=`#${i+1} ${esc(n.name)}<span>Score ${s.total} · open ${s.open} · demand ${n.demand} · fit ${s.fit}</span>`;const box=$('map').getBoundingClientRect();let x=e.clientX-box.left+14,y=e.clientY-box.top+14;if(x>box.width-250)x-=270;tip.style.left=x+'px';tip.style.top=y+'px';tip.classList.add('on')});
+$('map').addEventListener('click',e=>{if(S.path==='b'){const g=e.target.closest('[data-g]');if(!g)return;const L=bGapList(),k=g.dataset.g,x=k[0]==='s'?L[gapsB().length+ +k.slice(1)]:L[+k];if(x)openDos(x.n);return}const c=e.target.closest('[data-id]');if(!c||S.path!=='a')return;S.sel=c.dataset.id;update()});
+$('map').addEventListener('pointermove',e=>{const c=e.target.closest('[data-id]'),tip=$('tip');
+  if(S.path==='b'){const g=e.target.closest('[data-g],[data-c]');if(!g){tip.classList.remove('on');return}let h;
+    if(g.dataset.c!=null){const r=S.b.comps[+g.dataset.c];h=`${esc(r?.n||'Unnamed rival')}<span>Price ${r?.p} · focus ${r?.f} · ${Math.round(Math.hypot(r.p-S.b.price,r.f-S.b.focus))} from you</span>`}
+    else{const L=bGapList(),k=g.dataset.g,x=k[0]==='s'?L[gapsB().length+ +k.slice(1)]:L[+k];if(!x){tip.classList.remove('on');return}h=`${esc(x.n.name)}<span>Open ground · click to grow this gap →</span>`}
+    tip.innerHTML=h;const box=$('map').getBoundingClientRect();let px=e.clientX-box.left+14,py=e.clientY-box.top+14;if(px>box.width-250)px-=270;tip.style.left=px+'px';tip.style.top=py+'px';tip.classList.add('on');return}
+  if(!c||S.path!=='a'){tip.classList.remove('on');return}const n=allNiches().find(x=>x.id===c.dataset.id);if(!n){tip.classList.remove('on');return}const s=score(n),i=ranked().findIndex(x=>x.n.id===n.id);tip.innerHTML=`#${i+1} ${esc(n.name)}<span>Score ${s.total} · open ${s.open} · demand ${n.demand} · fit ${s.fit}</span>`;const box=$('map').getBoundingClientRect();let x=e.clientX-box.left+14,y=e.clientY-box.top+14;if(x>box.width-250)x-=270;tip.style.left=x+'px';tip.style.top=y+'px';tip.classList.add('on')});
 $('map').addEventListener('pointerleave',()=>$('tip').classList.remove('on'));
 $('map').addEventListener('keydown',e=>{if(S.path!=='a'||!['ArrowDown','ArrowUp','ArrowRight','ArrowLeft','Enter'].includes(e.key))return;e.preventDefault();const r=ranked();let i=r.findIndex(x=>x.n.id===S.sel);if(e.key==='Enter'){openDos(r[i].n);return}i=clamp(i+((e.key==='ArrowDown'||e.key==='ArrowRight')?1:-1),0,r.length-1);S.sel=r[i].n.id;update()});
 $('maptools').addEventListener('click',e=>{const b=e.target.closest('[data-mf]');if(!b)return;S.mf=b.dataset.mf;$('maptools').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));update()});
@@ -980,7 +1000,7 @@ Return only JSON: {"branches":[{"title":"under 34 chars","why":"one sentence on 
   catch(e){toast(e?.code==='rate_limited'?'Slow down: try again shortly':'AI growth failed, used built-in branches');addKids(T,id,fallbackKids(T,id))}
   treeBusy=null;save();if(!$('dos').hidden&&dosNiche===n){renderTree();scrollToKids(id)}
 }
-function scrollToKids(id){const T=treeOf(dosNiche),nd=T.nodes[id],sc=$('bscroll');if(!nd)return;const k=T.nodes[nd.kids[0]];sc.scrollTo({left:Math.max(0,(k?k.X:nd.X)-(sc.clientWidth<600?70:sc.clientWidth/2)),top:Math.max(0,(k?k.Y:nd.Y)-sc.clientHeight/3),behavior:'smooth'})}
+function scrollToKids(id){const T=treeOf(dosNiche),nd=T.nodes[id],sc=$('bscroll');if(!nd)return;const k=T.nodes[nd.kids[0]];const Z=S.zoom||1;sc.scrollTo({left:Math.max(0,(k?k.X:nd.X)*Z-(sc.clientWidth<600?70:sc.clientWidth/2)),top:Math.max(0,(k?k.Y:nd.Y)*Z-sc.clientHeight/3),behavior:'smooth'})}
 function renderTree(){
   const n=dosNiche;if(!n)return;const T=treeOf(n);if(!T.nodes[T.sel])T.sel='r';
   const NW=214,NH=50,CW=274,RH=70,P=24;let slot=0;
@@ -990,7 +1010,7 @@ function renderTree(){
   const box=$('bscroll').getBoundingClientRect();
   const W=Math.max(box.width,P*2+(maxD+1)*CW+40),H=Math.max(box.height,P*2+slot*RH);
   const off=Math.max(0,(H-(P*2+slot*RH))/2);
-  const svg=$('tree');svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const svg=$('tree'),Z=S.zoom||1;svg.setAttribute('width',W*Z);svg.setAttribute('height',H*Z);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
   const act=new Set(pathTo(T,T.sel).map(x=>x.id));
   let edges='',flows='',nodes='';
   for(const x of all){for(const k of x.kids){const c=T.nodes[k];
@@ -1026,7 +1046,7 @@ function renderNodePanel(T){
 function renderFunnel(T){const p=pathTo(T,T.sel);
   $('funnel').innerHTML=`<div class="cap" style="font-size:11px">Your path: broad to specific</div>`+p.map((x,i)=>`<button class="fr${x.id===T.sel?' on':''}" data-n="${x.id}"><span class="cap" style="font-size:10px">L${i} ${LV[Math.min(i,5)][0]}</span><span class="fb" style="width:${Math.max(28,100-i*14)}%">${esc(x.t)}</span><em>${x.o}</em></button>`).join('')}
 function selNode(id){const T=treeOf(dosNiche);if(!T.nodes[id])return;T.sel=id;save();renderTree();
-  const nd=T.nodes[id],sc=$('bscroll');const tx=nd.X-sc.clientWidth/3;sc.scrollTo({left:Math.max(0,tx),behavior:'smooth'})}
+  const nd=T.nodes[id],sc=$('bscroll');const tx=nd.X*(S.zoom||1)-sc.clientWidth/3;sc.scrollTo({left:Math.max(0,tx),behavior:'smooth'})}
 $('tree').addEventListener('click',e=>{const g=e.target.closest('[data-grow]');if(g){grow(g.dataset.grow);return}const nn=e.target.closest('[data-n]');if(nn)selNode(nn.dataset.n)});
 $('tree').addEventListener('keydown',e=>{const nn=e.target.closest('[data-n]');if(!nn)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();selNode(nn.dataset.n)}if(e.key==='+'){grow(nn.dataset.n)}const T=treeOf(dosNiche),cur=T.nodes[nn.dataset.n];let to=null;if(e.key==='ArrowRight')to=cur.kids[0];if(e.key==='ArrowLeft')to=cur.p;if(e.key==='ArrowDown'||e.key==='ArrowUp'){const sib=cur.p?T.nodes[cur.p].kids:[];const i=sib.indexOf(cur.id);to=sib[i+(e.key==='ArrowDown'?1:-1)]}if(to){e.preventDefault();selNode(to);requestAnimationFrame(()=>$('tree').querySelector(`[data-n="${to}"]`)?.focus())}});
 $('funnel').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)selNode(b.dataset.n)});
@@ -1035,6 +1055,7 @@ $('nodePanel').addEventListener('click',e=>{const T=treeOf(dosNiche),nd=T.nodes[
   if(e.target.id==='npGrow')grow(nd.id);
   if(e.target.id==='npPrune'){const p=nd.p;removeNode(T,nd.id);T.sel=p;save();renderTree();toast('Branch pruned')}
   if(e.target.id==='npResearch'){const path=pathTo(T,nd.id);const root=dosNiche;openDos({id:'b'+hashStr(path.map(x=>x.t).join('>')),name:nd.t+' ('+root.name+')',ind:root.ind,seg:root.seg,crowd:100-nd.o,demand:nd.d,size:Math.max(1,(root.size||3)-1),cap:root.cap||2,skills:root.skills||[],moat:root.moat||'Brand',gap:nd.why,inc:root.inc||'',move:nd.hw||''})}});
+$('zIn').onclick=()=>{S.zoom=clamp((S.zoom||1)+.15,.5,1.6);renderTree()};$('zOut').onclick=()=>{S.zoom=clamp((S.zoom||1)-.15,.5,1.6);renderTree()};
 $('treeCenter').onclick=()=>{const T=treeOf(dosNiche),nd=T.nodes[T.sel],sc=$('bscroll');sc.scrollTo({left:Math.max(0,nd.X-sc.clientWidth/3),top:Math.max(0,nd.Y-sc.clientHeight/2),behavior:'smooth'})};
 $('treeCopy').onclick=()=>{const T=treeOf(dosNiche),p=pathTo(T,T.sel);const txt=p.map((x,i)=>`L${i} ${LV[Math.min(i,5)][0]}: ${x.t} (openness ${x.o}, demand ${x.d})${x.why?'\n   '+x.why:''}`).join('\n')+`\n\nLesson: ${LV[Math.min(p.length-1,5)][1]}\nHomework: ${p[p.length-1].hw||LV[Math.min(p.length-1,5)][3]}`;navigator.clipboard?.writeText(txt).then(()=>toast('Path copied'),()=>toast('Copy was blocked here'))};
 const tro=new ResizeObserver(()=>{if(dosNiche&&!$('dos').hidden)renderTree()});tro.observe($('bscroll'));
@@ -1062,6 +1083,15 @@ $('briefBtn').onclick=()=>{const n=dosNiche,R=(S.dos||{})[n.id],T=treeOf(n),s=n.
   '## Next 30 days',...(R?.nextSteps?.length?R.nextSteps:[n.move]).map((x,i)=>`${i+1}. ${x}`),'',`Made with Lacuna. Figures from AI research: check sources.`].filter(x=>x!=='');
   navigator.clipboard?.writeText(L.join('\n')).then(()=>toast('Full brief copied'),()=>toast('Copy was blocked here'))};
 
+
+$('ownF').addEventListener('submit',async e=>{e.preventDefault();const t=$('ownQ').value.trim();if(!t)return;
+  const id='u'+hashStr(t.toLowerCase());S.custom=S.custom||[];let n=S.custom.find(x=>x.id===id);
+  if(!n){n={id,name:t.slice(0,70),ind:S.a.inds[0]||'b2b',seg:S.a.segs[0]||'c',crowd:50,demand:60,size:3,cap:2,skills:S.a.skills.slice(0,2),moat:'Brand',gap:'Your own idea. Grow it to find the narrowest version you could own.',inc:'Not researched yet. Run a niche scan.',move:'',own:true};
+    S.custom.push(n);if(S.custom.length>12)S.custom.shift();
+    if(sample){toast('Estimating your idea…');try{const r=await sample.json(`Estimate this startup idea for a founder: "${t}". Return only JSON {"industry":"one of: ${Object.keys(IND).join(', ')}","segment":"c|smb|ent|gov","crowd":0-100 (how crowded with competitors),"demand":0-100,"size":1-5,"capital":1-4,"moat":"Proprietary technology|Network effects|Economies of scale|Brand","gap":"one sentence on where the opening is","incumbents":"who competes now, one line"}`,{modelTier:'default'});
+      if(IND[r?.industry])n.ind=r.industry;if(SEG[r?.segment])n.seg=r.segment;n.crowd=clamp(+r?.crowd||50,0,100);n.demand=clamp(+r?.demand||60,0,100);n.size=clamp(+r?.size||3,1,5);n.cap=clamp(+r?.capital||2,1,4);if(['Proprietary technology','Network effects','Economies of scale','Brand'].includes(r?.moat))n.moat=r.moat;if(r?.gap)n.gap=String(r.gap);if(r?.incumbents)n.inc=String(r.incumbents)}catch(err){}}}
+  $('ownQ').value='';S.sel=id;S.mf='all';update();openDos(n)});
+
 /* hero circuit, saved circuits, lessons */
 function drawHero(){const svg=$('heroC'),bb=svg.getBoundingClientRect(),w=Math.max(260,bb.width|0),h=Math.max(80,bb.height|0),r=rng(42);svg.setAttribute('viewBox',`0 0 ${w} ${h}`);let g='',fl='';const y0=(h-24)/2;let x=24,ys=[y0];
   const pts=[[24,y0]];const cols=Math.max(4,Math.floor((w-60)/120));
@@ -1077,7 +1107,7 @@ function drawHero(){const svg=$('heroC'),bb=svg.getBoundingClientRect(),w=Math.m
 $('heroC').onclick=()=>{const r=ranked();openDos(allNiches().find(n=>n.id===S.sel)||r[0].n)};
 $('heroC').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('heroC').onclick()}};
 const hro=new ResizeObserver(()=>drawHero());hro.observe($('heroC'));
-function nicheById(id){if(id==='biz')return bizNiche();return allNiches().find(n=>n.id===id)||(S.trees?.[id]?.meta)}
+function nicheById(id){const c=(S.custom||[]).find(x=>x.id===id);if(c)return c;if(id==='biz')return bizNiche();return allNiches().find(n=>n.id===id)||(S.trees?.[id]?.meta)}
 function renderCircuits(){const T=S.trees||{},ids=Object.keys(T).reverse();
   $('circN').textContent=ids.length?`${ids.length} saved`:'';
   $('circList').innerHTML=ids.length?`<div class="circs">${ids.map(id=>{const t=T[id],nodes=Object.values(t.nodes),dmax=Math.max(...nodes.map(x=>x.depth||0)),sel=t.nodes[t.sel]||t.nodes.r;return `<button class="circ" data-circ="${esc(id)}"><span><b>${esc(t.nodes.r.t)}</b><span class="small mute" style="display:block">${nodes.length} chips · now at: ${esc(sel.t)}</span></span><span class="dp">${[0,1,2,3,4,5].map(i=>`<i class="${i<=dmax?'on':''}"></i>`).join('')}</span><span class="cap">Resume →</span></button>`}).join('')}</div>`:'<p class="mute">No circuits yet. Hit Investigate on any candidate and grow your first branch.</p>';
